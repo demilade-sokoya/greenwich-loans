@@ -33,7 +33,7 @@ export default function ProfilePage() {
           <ChevronIcon />
         </Link>
       </nav>
-      <Button variant="secondary" full onClick={logout}>
+      <Button variant="secondary" full onClick={() => logout()}>
         <LogoutIcon />
         {content.shell.logOut}
       </Button>

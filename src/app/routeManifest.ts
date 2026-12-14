@@ -4,6 +4,7 @@
  *
  * Deviations from SCREENS.md:
  * - P2 is /how-it-works/[product]: SCREENS.md gives /loans/[product], which is the same path as D5 /loans/[id].
+ * - P3 to P8 and P12 use the (auth) layout (own header and footer, split panel on the log-in steps).
  * - P9 Help (/help) uses the signed-in layout: the avatar menu and Profile link to it. A public variant comes in slice 13.
  * - A11 and A12 share /apply/decision (referred and declined are states of one page).
  */
@@ -13,27 +14,27 @@ export interface RouteEntry {
   name: string;
   /** Next.js style, e.g. /loans/[id]. */
   path: string;
-  layout: "app" | "public";
+  layout: "app" | "public" | "auth";
   built: boolean;
 }
 
-const r = (ids: string, name: string, path: string, layout: "app" | "public", built = false): RouteEntry => ({ ids: ids.split(", "), name, path, layout, built });
+const r = (ids: string, name: string, path: string, layout: "app" | "public" | "auth", built = false): RouteEntry => ({ ids: ids.split(", "), name, path, layout, built });
 
 export const routes: RouteEntry[] = [
   // Public
   r("P1", "Homepage", "/", "public"),
   r("P2", "Product how it works", "/how-it-works/[product]", "public"),
-  r("P3", "Log in: account number", "/login", "public"),
-  r("P4", "Log in: one-time code", "/login/code", "public"),
-  r("P5", "No phone on file", "/login/no-phone", "public"),
-  r("P6", "Paused (too many tries)", "/login/paused", "public"),
-  r("P7", "Find your account number", "/login/account-number", "public"),
-  r("P8", "Open an account hand-off", "/open-account", "public"),
+  r("P3", "Log in: account number", "/login", "auth", true),
+  r("P4", "Log in: one-time code", "/login/code", "auth", true),
+  r("P5", "No phone on file", "/login/no-phone", "auth", true),
+  r("P6", "Paused (too many tries)", "/login/paused", "auth", true),
+  r("P7", "Find your account number", "/login/account-number", "auth", true),
+  r("P8", "Open an account hand-off", "/open-account", "auth", true),
   r("P9", "Help", "/help", "app"),
   r("P10", "Branch finder", "/branches", "public"),
   r("P11", "Terms", "/terms", "public"),
   r("P11", "Privacy", "/privacy", "public"),
-  r("P12", "Logged out", "/logged-out", "public"),
+  r("P12", "Logged out", "/logged-out", "auth", true),
   r("P13", "Error page", "/error", "public"),
   // Signed in: dashboard and loans
   r("D1", "Home", "/home", "app"),

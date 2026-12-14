@@ -42,13 +42,13 @@ export function createHandlers(id: ScenarioId): RequestHandler[] {
       const { challengeId, code } = (await request.json()) as { challengeId: string; code: string };
       const challenge = challenges.get(challengeId);
       if (!challenge) return err(404, "challenge_not_found");
-      if (challenge.locked) return err(423, "paused", { until: minutesFromNow(30) });
+      if (challenge.locked) return err(423, "paused", { until: minutesFromNow(30), pauseMinutes: 30 });
       if (code === fx.auth.expiredCode) return err(410, "code_expired");
       if (code === fx.auth.correctCode) return HttpResponse.json(fx.session);
       challenge.left -= 1;
       if (challenge.left > 0) return err(400, "wrong_code", { attemptsLeft: challenge.left });
       challenge.locked = true;
-      return err(423, "paused", { until: minutesFromNow(30) });
+      return err(423, "paused", { until: minutesFromNow(30), pauseMinutes: 30 });
     }),
     http.post(at("/auth/keepalive"), () => HttpResponse.json({ expiresAt: minutesFromNow(5) })),
     http.post(at("/auth/logout"), () => new HttpResponse(null, { status: 204 })),

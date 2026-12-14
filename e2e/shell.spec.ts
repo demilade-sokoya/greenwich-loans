@@ -1,11 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { logIn } from "./helpers";
 
 const mobileNav = (page: import("@playwright/test").Page) => page.getByRole("navigation", { name: "Mobile" });
 const topNav = (page: import("@playwright/test").Page) => page.getByRole("navigation", { name: "Main" });
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/home");
+  await logIn(page, "A");
+  await expect(page).toHaveURL(/\/home$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("to be built");
 });
 
