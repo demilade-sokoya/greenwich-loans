@@ -11,3 +11,5 @@ export const RECENT_PAYMENTS_SHOWN = 3;
 export const MS_PER_SECOND = 1000;
 export const SECONDS_PER_MINUTE = 60;
 export const ACCOUNT_NUMBER_LENGTH = 10; // from the bank's account-number format, per CLAUDE.md rule 4
+export const HIDE_SCORE_AFTER_MS = 10_000;
+export const SCORE_COUNT_UP_MS = 1600;

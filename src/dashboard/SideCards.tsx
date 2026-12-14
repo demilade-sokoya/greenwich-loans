@@ -6,7 +6,6 @@ import { Card } from "@/components/Card";
 import { Chip } from "@/components/Chip";
 import { content } from "@/content";
 import { moneyProps } from "@/lib/explain";
-import { LockIcon } from "@/shell/icons";
 import { CardSkeleton } from "./Skeleton";
 
 const h = content.dashboard.history;
@@ -39,27 +38,6 @@ export function HistoryCard({ history, error }: { history?: PastLoan[]; error?: 
           <p className="muted">{h.emptyBody}</p>
         </div>
       )}
-    </Card>
-  );
-}
-
-/** Placeholder until slice 5 builds the real card: blurred shapes only, no score data is asked for. */
-export function ScoreSlot() {
-  const s = content.dashboard.score;
-  return (
-    <Card title={s.title} action={<Chip status="neutral">{s.private}</Chip>}>
-      <div className="score-slot">
-        <div className="score-slot__art" aria-hidden="true">
-          <span className="score-slot__arc" />
-          <span className="skeleton" />
-          <span className="skeleton skeleton--short" />
-          <span className="skeleton" />
-        </div>
-        <p className="score-slot__note">
-          <LockIcon />
-          {s.hidden}
-        </p>
-      </div>
     </Card>
   );
 }

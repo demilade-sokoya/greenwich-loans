@@ -5,7 +5,8 @@ import { useApi } from "@/api/useApi";
 import { content } from "@/content";
 import { LoanCards } from "@/dashboard/LoanCard";
 import { PaymentsCard } from "@/dashboard/PaymentsCard";
-import { HistoryCard, ScoreSlot } from "@/dashboard/SideCards";
+import { ScoreCard } from "@/dashboard/ScoreCard";
+import { HistoryCard } from "@/dashboard/SideCards";
 import { GREETING_EVENING_HOUR, GREETING_NOON_HOUR } from "@/lib/constants";
 import { formatLongDate, lagosHour } from "@/lib/format";
 import { useNow } from "@/lib/useNow";
@@ -36,7 +37,7 @@ export default function HomePage() {
       </div>
       <div className="dash__side">
         <HistoryCard history={history.data} error={history.error} />
-        <ScoreSlot />
+        <ScoreCard />
       </div>
     </div>
   );
