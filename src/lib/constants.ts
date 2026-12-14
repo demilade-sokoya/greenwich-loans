@@ -1,0 +1,6 @@
+// The one place for small UI numbers (the no-hardcoded-figures guard allow-lists this file).
+// None of these are money, dates or rates: those come from the API.
+export const BREAKPOINTS = { tablet: 600, desktop: 960, wide: 1280 } as const;
+export const TARGET_MIN_PX = 44;
+export const TOOLTIP_GAP_PX = 8;
+export const REQUEST_TIMEOUT_MS = 15000;

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard A · desktop · active loan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.h2{font-family:Newsreader,Georgia,serif;font-weight:500!important;letter-spacing:-.01em}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#111;background:#F4F8F0}
+a{color:#144733}a:hover{color:#4A5A51}
+h1,h2,h3,p{margin:0}
+.card{background:#fff;border:1px solid #D5E0D8;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.h2{font-size:24px;line-height:32px;font-weight:600}
+.lbl{font-size:14px;line-height:20px;color:#4A5A51}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.amt{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.i{width:44px;height:44px;margin:-12px -14px -12px -10px;padding:0;border:0;background:none;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.i::before{content:"i";width:14px;height:14px;border:1px solid #7A8A80;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font:600 9px/1 Figtree,sans-serif;color:#7A8A80}.i:hover::before,.i:focus-visible::before{border-color:#144733;color:#144733}
+.btn{min-height:48px;padding:0 24px;border-radius:10px;border:1.5px solid #144733;background:#144733;color:#fff;font:600 16px Figtree,sans-serif;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.btn2{background:#fff;color:#111}
+a.btn:hover{color:#fff}a.btn2:hover{color:#111}
+.chip{font-size:14px;line-height:16px;font-weight:600;padding:4px 8px;border-radius:999px;background:#E4ECE6;color:#144733;white-space:nowrap}
+.lnk{font-size:16px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #E4ECE6;gap:8px}
+.ph{background:#E4ECE6;border-radius:10px;flex:none}
+.i{position:relative}
+.i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 2px);right:-4px;width:240px;box-sizing:border-box;background:#144733;color:#fff;border-radius:10px;padding:12px;font:400 14px/20px Figtree,sans-serif;text-align:left;white-space:normal;z-index:20;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.i:hover::after,.i:focus::after{opacity:1;visibility:visible}
+.i.l::after{right:auto;left:50%;transform:translateX(-50%)}
+
+/* brand colour pass 2026-12-14: green #144733, lime #84CA23 (accents/fills only, never text on white) */
+h1,h2,h3,.h2{color:#144733}
+.pn h1,.pn h2,.pn h3,.band h1,.band h2,.band h3{color:#fff}
+.band p{color:#E6F0E9!important}.band a:not(.btn){color:#fff}
+.band .btn{background:#84CA23!important;border-color:#84CA23!important;color:#144733!important}
+.band .btn:hover{color:#144733}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1350px;background:#F4F8F0;display:flex;flex-direction:column">
+<header style="background:#fff;border-bottom:1px solid #D5E0D8">
+<div style="max-width:1200px;margin:0 auto;height:72px;display:flex;align-items:center;gap:40px">
+<div style="display:flex;align-items:center;flex:none;text-decoration:none;min-height:44px"><img src="/_blob/cae1f96ad01323bdf4adca583b38475a" alt="Greenwich Bank" style="height:32px;width:auto;display:block"></div>
+<nav aria-label="Main" style="display:flex;gap:8px;flex:1">
+<a href="#" aria-current="page" style="min-height:44px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-weight:600;border-bottom:2px solid #144733">Home</a>
+<a href="#" style="min-height:44px;padding:0 12px;display:flex;align-items:center;text-decoration:none;color:#4A5A51">Loans</a>
+</nav>
+<button aria-label="Notifications" style="width:44px;height:44px;border:0;background:none;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></button>
+<div style="position:relative">
+<button aria-label="Account menu for Tolu Adeyemi" aria-haspopup="menu" aria-expanded="true" style="height:44px;padding:0 4px;border:0;background:none;border-radius:999px;outline:2px solid #144733;outline-offset:2px;display:flex;align-items:center;gap:4px;cursor:pointer"><span style="width:36px;height:36px;border-radius:50%;background:#84CA23;display:grid;place-items:center;font:600 14px Figtree,sans-serif;color:#144733">TA</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div role="menu" aria-label="Account" style="position:absolute;top:calc(100% + 8px);right:0;width:240px;background:#fff;border:1px solid #D5E0D8;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:8px 0;display:flex;flex-direction:column;z-index:30">
+<div style="padding:8px 16px 12px;border-bottom:1px solid #E4ECE6;margin-bottom:4px"><p style="font-weight:600">Tolu Adeyemi</p><p class="lbl">Internet banking customer</p></div>
+<a role="menuitem" href="#" style="min-height:44px;padding:0 16px;display:flex;align-items:center;color:#111;text-decoration:none;font-size:16px">Profile</a>
+<a role="menuitem" href="#" style="min-height:44px;padding:0 16px;display:flex;align-items:center;color:#111;text-decoration:none;font-size:16px">Settings</a>
+<a role="menuitem" href="#" style="min-height:44px;padding:0 16px;display:flex;align-items:center;color:#111;text-decoration:none;font-size:16px">Help</a>
+<a role="menuitem" href="#" style="min-height:44px;padding:0 16px;display:flex;align-items:center;color:#111;text-decoration:none;font-size:16px;border-top:1px solid #E4ECE6;margin-top:4px;font-weight:600">Log out</a>
+</div>
+</div>
+</div>
+</header>
+<main style="width:1200px;margin:0 auto;padding:40px 0 48px;display:flex;flex-direction:column;gap:32px;flex:1">
+<div style="display:flex;align-items:flex-end;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:4px"><p class="lbl">Wednesday, 9 December</p><h1 style="font-size:32px;line-height:48px;font-weight:700">Good afternoon, Tolu</h1></div>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0"><section class="card" style="padding:24px;gap:24px" aria-labelledby="loan-h">
+<div class="row"><h2 id="loan-h" class="h2">Your loan</h2><span class="chip" style="background:#84CA23;color:#144733">Active</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div><p class="lbl">Amount left to repay</p><p class="amt" style="font-size:36px;line-height:48px;font-weight:700">₦306,000 <button class="i l" aria-label="Why is this ₦306,000?" data-tip="Your salary advance of ₦300,000 plus a ₦6,000 fee (2% of the advance). You repay it all at once from your salary on 25 Dec."></button></p></div>
+<div style="height:8px;border-radius:999px;background:#E4ECE6"><div style="width:0%;height:8px;border-radius:999px;background:#144733"></div></div>
+<p class="lbl">One repayment, taken from your salary on 25 Dec</p>
+<div style="display:flex;gap:16px;align-items:center;margin-top:8px"><a class="btn" href="#">Make a payment</a><a class="lnk" href="#">View loan details</a></div>
+</div>
+<div style="display:flex;flex-direction:column">
+<div class="li" style="border-top:0;padding-top:0"><span class="lbl">Loan type</span><span style="font-weight:600">Salary advance</span></div>
+<div class="li"><span class="lbl">Advanced on</span><span style="font-weight:600">28 Nov 2026</span></div>
+<div class="li"><span class="lbl">Loan amount</span><span class="amt">₦300,000 <button class="i" aria-label="Why is this ₦300,000?" data-tip="The amount advanced to you on 28 Nov 2026, paid into your Greenwich account. You repay it once, from your salary on 25 Dec, within 30 days."></button></span></div>
+<div class="li" style="position:relative"><span class="lbl">Repayment due · 25 Dec</span><span class="amt">₦306,000 <button class="i" aria-label="Why is this ₦306,000?" data-tip="Your salary advance of ₦300,000 plus a ₦6,000 fee (2% of the advance). You repay it all at once from your salary on 25 Dec."></button></span></div>
+</div>
+</div>
+</section>
+<section class="card" style="padding:24px" aria-labelledby="pay-h">
+<div class="row"><h2 id="pay-h" class="h2">Payments</h2><a class="lnk" href="#" style="font-size:16px">Payment history →</a></div>
+<table style="width:100%;border-collapse:collapse;font-size:16px">
+<thead><tr class="lbl" style="text-align:left"><th style="padding:8px 0;font-weight:500">Date</th><th style="font-weight:500">Description</th><th style="font-weight:500">Status</th><th style="font-weight:500;text-align:right">Amount</th></tr></thead>
+<tbody>
+<tr style="border-top:1px solid #E4ECE6"><td style="padding:12px 0;font-weight:600">25 Dec 2026</td><td>Full repayment from salary</td><td><span class="chip" style="background:#fff;border:1px solid #7A8A80">Upcoming</span></td><td style="text-align:right"><span class="amt">₦306,000 <button class="i" aria-label="Why is this ₦306,000?" data-tip="Your salary advance of ₦300,000 plus a ₦6,000 fee (2% of the advance). You repay it all at once from your salary on 25 Dec."></button></span></td></tr>
+</tbody></table>
+</section>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+<section class="card" aria-labelledby="score-h">
+<div class="row"><h2 id="score-h" class="h2">Credit score</h2><span class="chip">Private</span></div>
+<div style="position:relative;border-radius:10px;background:#EDF3EE;padding:16px 8px;display:flex;flex-direction:column;align-items:center">
+<div style="filter:{{blur}};transition:filter .3s;display:flex;flex-direction:column;align-items:center;gap:4px" aria-live="polite">
+<svg width="240" height="144" viewBox="0 0 240 144" role="img" aria-label="Credit score gauge from 300 to 850">
+<path d="M20.0 120.0 A100 100 0 0 1 112.9 20.3" fill="none" stroke="#D5E0D8" stroke-width="14" stroke-linecap="round"/><path d="M132.8 20.8 A100 100 0 0 1 162.8 29.6" fill="none" stroke="#D5E0D8" stroke-width="14" stroke-linecap="round"/><path d="M179.9 39.9 A100 100 0 0 1 194.6 53.4" fill="none" stroke="#D5E0D8" stroke-width="14" stroke-linecap="round"/><path d="M206.4 69.6 A100 100 0 0 1 212.7 82.4" fill="none" stroke="#D5E0D8" stroke-width="14" stroke-linecap="round"/><path d="M218.3 101.5 A100 100 0 0 1 220.0 120.0" fill="none" stroke="#D5E0D8" stroke-width="14" stroke-linecap="round"/><path d="M20.0 120.0 A100 100 0 0 1 112.9 20.3" fill="none" stroke="#E5484D" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="{{gd0}}" stroke-opacity="{{go0}}"/><path d="M132.8 20.8 A100 100 0 0 1 162.8 29.6" fill="none" stroke="#F08A3C" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="{{gd1}}" stroke-opacity="{{go1}}"/><path d="M179.9 39.9 A100 100 0 0 1 194.6 53.4" fill="none" stroke="#F2C94C" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="{{gd2}}" stroke-opacity="{{go2}}"/><path d="M206.4 69.6 A100 100 0 0 1 212.7 82.4" fill="none" stroke="#3B8FD9" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="{{gd3}}" stroke-opacity="{{go3}}"/><path d="M218.3 101.5 A100 100 0 0 1 220.0 120.0" fill="none" stroke="#2BB59A" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="{{gd4}}" stroke-opacity="{{go4}}"/>
+<circle cx="{{mx}}" cy="{{my}}" r="11" fill="#FFFFFF" stroke="{{bandFill}}" stroke-width="4"></circle>
+<text x="120" y="108" text-anchor="middle" font-family="Figtree,sans-serif" font-size="40" font-weight="700" fill="#144733">{{scoreText}}</text>
+<text x="20" y="142" text-anchor="middle" font-family="Figtree,sans-serif" font-size="12" fill="#4A5A51">300</text>
+<text x="220" y="142" text-anchor="middle" font-family="Figtree,sans-serif" font-size="12" fill="#4A5A51">850</text>
+</svg>
+<p style="display:inline-block;padding:4px 12px;border-radius:999px;background:{{bandTint}};color:{{bandText}};font-size:14px;line-height:20px;font-weight:700;letter-spacing:.02em">{{band}}</p>
+<p class="lbl">{{bandRange}} · Updated 1 Dec 2026</p>
+</div>
+<sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+<p style="font-size:14px;line-height:20px;color:#2B3A32">Hidden for your privacy</p>
+<button class="btn btn2" style="min-height:44px;padding:0 16px" onClick="{{reveal}}">Tap to reveal</button>
+</div>
+</sc-if>
+</div>
+<div role="list" aria-label="Score bands" style="display:flex;flex-direction:column;gap:6px"><div role="listitem" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;min-height:44px;box-sizing:border-box;background:#E6F7F3;font-size:16px;line-height:24px"><span style="width:10px;height:10px;border-radius:50%;background:#2BB59A;flex:none"></span><span style="min-width:84px;color:#111;font-variant-numeric:tabular-nums">800–850</span><span style="flex:1;font-weight:600;color:#0E6B58">Excellent</span><sc-if value="{{mine4}}" hint-placeholder-val="{{ false }}"><span style="font-weight:700;background:#fff;border:1.5px solid #0E6B58;color:#0E6B58;border-radius:8px;padding:2px 10px;font-variant-numeric:tabular-nums">{{finalScore}}</span></sc-if></div><div role="listitem" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;min-height:44px;box-sizing:border-box;background:#EAF3FC;font-size:16px;line-height:24px"><span style="width:10px;height:10px;border-radius:50%;background:#3B8FD9;flex:none"></span><span style="min-width:84px;color:#111;font-variant-numeric:tabular-nums">740–799</span><span style="flex:1;font-weight:600;color:#175C9E">Very good</span><sc-if value="{{mine3}}" hint-placeholder-val="{{ false }}"><span style="font-weight:700;background:#fff;border:1.5px solid #175C9E;color:#175C9E;border-radius:8px;padding:2px 10px;font-variant-numeric:tabular-nums">{{finalScore}}</span></sc-if></div><div role="listitem" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;min-height:44px;box-sizing:border-box;background:#FEF8E1;font-size:16px;line-height:24px"><span style="width:10px;height:10px;border-radius:50%;background:#F2C94C;flex:none"></span><span style="min-width:84px;color:#111;font-variant-numeric:tabular-nums">670–739</span><span style="flex:1;font-weight:600;color:#7A5B00">Good</span><sc-if value="{{mine2}}" hint-placeholder-val="{{ false }}"><span style="font-weight:700;background:#fff;border:1.5px solid #7A5B00;color:#7A5B00;border-radius:8px;padding:2px 10px;font-variant-numeric:tabular-nums">{{finalScore}}</span></sc-if></div><div role="listitem" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;min-height:44px;box-sizing:border-box;background:#FEF1E6;font-size:16px;line-height:24px"><span style="width:10px;height:10px;border-radius:50%;background:#F08A3C;flex:none"></span><span style="min-width:84px;color:#111;font-variant-numeric:tabular-nums">580–669</span><span style="flex:1;font-weight:600;color:#9A4A0B">Fair</span><sc-if value="{{mine1}}" hint-placeholder-val="{{ false }}"><span style="font-weight:700;background:#fff;border:1.5px solid #9A4A0B;color:#9A4A0B;border-radius:8px;padding:2px 10px;font-variant-numeric:tabular-nums">{{finalScore}}</span></sc-if></div><div role="listitem" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;min-height:44px;box-sizing:border-box;background:#FDECEC;font-size:16px;line-height:24px"><span style="width:10px;height:10px;border-radius:50%;background:#E5484D;flex:none"></span><span style="min-width:84px;color:#111;font-variant-numeric:tabular-nums">300–579</span><span style="flex:1;font-weight:600;color:#A32025">Poor</span><sc-if value="{{mine0}}" hint-placeholder-val="{{ false }}"><span style="font-weight:700;background:#fff;border:1.5px solid #A32025;color:#A32025;border-radius:8px;padding:2px 10px;font-variant-numeric:tabular-nums">{{finalScore}}</span></sc-if></div></div>
+<p class="lbl">Hides again 10 seconds after you reveal it.</p>
+<a class="lnk" href="#">Understanding your score →</a>
+</section>
+<section class="card" style="padding:24px" aria-labelledby="hist-h">
+<div class="row"><h2 id="hist-h" class="h2">Loan history</h2><a class="lnk" href="#" style="font-size:16px">See all</a></div>
+<div class="li"><div><p style="font-weight:600">Digital loan</p><p class="lbl">Mar – Jun 2026</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="amt">₦150,000 <button class="i" aria-label="Why is this ₦150,000?" data-tip="A digital loan you took in March 2026 and repaid in full by June 2026."></button></span><span class="chip">Repaid</span></div></div>
+<div class="li"><div><p style="font-weight:600">Salary advance</p><p class="lbl">Dec 2025</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="amt">₦200,000 <button class="i" aria-label="Why is this ₦200,000?" data-tip="A salary advance you took in Dec 2025 and repaid in full from your salary that month."></button></span><span class="chip">Repaid</span></div></div>
+</section>
+</div>
+</div>
+</main>
+<footer style="border-top:1px solid #D5E0D8;background:#fff">
+<div style="max-width:1200px;margin:0 auto;padding:24px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<div><p style="font-weight:600">Call us</p><p class="lbl">0700 GREENWICH · 24/7</p></div>
+<div><p style="font-weight:600">Chat with us</p><p class="lbl">In the app, 8 AM – 8 PM</p></div>
+<div><p style="font-weight:600">Visit a branch</p><p class="lbl">Find one near you</p></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1350}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { hidden: true, v: 300, tab: 'payments' }; }
+  componentWillUnmount() { clearTimeout(this.t); cancelAnimationFrame(this.raf); }
+  run() {
+    const S = 712, D = 1600, t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      this.setState({ v: 300 + (S - 300) * e });
+      if (k < 1) this.raf = requestAnimationFrame(step);
+    };
+    cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const v = this.state.v, a = Math.PI * (v - 300) / 550, tab = this.state.tab;
+    const SEG = [[300, 562.5], [597.5, 652.5], [687.5, 722.5], [757.5, 782.5], [817.5, 850]], gs = SEG.map((b) => Math.max(0, Math.min(1, (v - b[0]) / (b[1] - b[0]))));
+    const bands = [[580, 'Poor', '300–579', '#E5484D', '#FDECEC', '#A32025'], [670, 'Fair', '580–669', '#F08A3C', '#FEF1E6', '#9A4A0B'], [740, 'Good', '670–739', '#F2C94C', '#FEF8E1', '#7A5B00'], [800, 'Very good', '740–799', '#3B8FD9', '#EAF3FC', '#175C9E'], [851, 'Excellent', '800–850', '#2BB59A', '#E6F7F3', '#0E6B58']];
+    const FINAL = 712, fb = bands.findIndex((x) => FINAL < x[0]), showMine = !this.state.hidden;
+    const b = bands.find((x) => v < x[0]);
+    const on = 'min-height:48px;padding:0 16px;border:0;border-bottom:3px solid #144733;background:none;font:600 16px Figtree,sans-serif;color:#111;cursor:pointer';
+    const off = 'min-height:48px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;font:500 16px Figtree,sans-serif;color:#4A5A51;cursor:pointer';
+    return {
+      gd0: (gs[0] * 100).toFixed(2) + ' 100', go0: gs[0] > 0 ? 1 : 0, gd1: (gs[1] * 100).toFixed(2) + ' 100', go1: gs[1] > 0 ? 1 : 0, gd2: (gs[2] * 100).toFixed(2) + ' 100', go2: gs[2] > 0 ? 1 : 0, gd3: (gs[3] * 100).toFixed(2) + ' 100', go3: gs[3] > 0 ? 1 : 0, gd4: (gs[4] * 100).toFixed(2) + ' 100', go4: gs[4] > 0 ? 1 : 0,
+      hidden: this.state.hidden,
+      blur: this.state.hidden ? 'blur(10px)' : 'none',
+      mx: (120 - 100 * Math.cos(a)).toFixed(1), my: (120 - 100 * Math.sin(a)).toFixed(1),
+      scoreText: String(Math.round(v)), band: b[1], bandRange: b[2], bandFill: b[3], bandTint: b[4], bandText: b[5], finalScore: String(FINAL), mine0: showMine && fb === 0, mine1: showMine && fb === 1, mine2: showMine && fb === 2, mine3: showMine && fb === 3, mine4: showMine && fb === 4,
+      reveal: () => {
+        this.setState({ hidden: false, v: 300 }); this.run(); clearTimeout(this.t);
+        this.t = setTimeout(() => { cancelAnimationFrame(this.raf); this.setState({ hidden: true, v: 300 }); }, 10000);
+      },
+      tabPay: tab === 'payments', tabHist: tab === 'history', tabScore: tab === 'score',
+      payStyle: tab === 'payments' ? on : off, histStyle: tab === 'history' ? on : off, scoreStyle: tab === 'score' ? on : off,
+      pickPay: () => this.setState({ tab: 'payments' }), pickHist: () => this.setState({ tab: 'history' }), pickScore: () => this.setState({ tab: 'score' })
+    };
+  }
+}
+</script>
+</body>
+</html>

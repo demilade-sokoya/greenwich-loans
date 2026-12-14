@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Login · mobile · Too many tries</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.h2{font-family:Newsreader,Georgia,serif;font-weight:500!important;letter-spacing:-.01em}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#111;background:#F4F8F0}
+a{color:#144733}a:hover{color:#4A5A51}
+h1,h2,h3,p{margin:0}
+.lbl{font-size:14px;line-height:20px;color:#4A5A51}
+.fl{display:flex;flex-direction:column;gap:8px}
+.fl label{font-size:16px;line-height:24px;font-weight:600}
+.frow{display:flex;justify-content:space-between;align-items:baseline}
+.cnt{font-size:14px;color:#4A5A51;font-variant-numeric:tabular-nums}
+.in{height:52px;border:1.5px solid #7A8A80;border-radius:10px;padding:0 16px;font:400 20px Figtree,sans-serif;letter-spacing:1px;color:#111;background:#fff;box-sizing:border-box;width:100%}
+.in::placeholder{color:#5C6B62;letter-spacing:0;font-size:16px}
+.in.err{border:2.5px solid #B42318}
+.btn{min-height:52px;padding:0 24px;border-radius:10px;border:1.5px solid #144733;background:#144733;color:#fff;font:600 16px Figtree,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;box-sizing:border-box;cursor:pointer;width:100%}
+.btn.off{background:#E4ECE6;border-color:#E4ECE6;color:#4A5A51;cursor:not-allowed}
+.btn.busy{background:#144733;border-color:#4A5A51;cursor:progress}
+.btn.sec{background:#fff;color:#111}
+.lnk{font-size:16px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.lnkb{font:600 14px Figtree,sans-serif;min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;color:#144733;text-decoration:underline;cursor:pointer}
+.lnkb[disabled]{color:#5C6B62;text-decoration:none;cursor:not-allowed}
+.ph{background:#E4ECE6;border-radius:10px;flex:none}
+.box{border-radius:10px;padding:16px;display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:24px}
+.otp{display:flex;gap:8px}
+.otp input{width:48px;height:56px;border:1.5px solid #7A8A80;border-radius:10px;text-align:center;font:600 24px Figtree,sans-serif;color:#111;background:#fff;box-sizing:border-box;padding:0}
+.otp input.cur{border:2.5px solid #144733}
+.otp.err input{border:2.5px solid #B42318;background:#FEF3F2}
+.otp.dis input{background:#EDF3EE;border-color:#B9C7BE}
+.fe{color:#B42318;display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:20px;font-weight:600}
+.steps{display:flex;flex-direction:column;gap:8px}
+.steps p{font-size:14px;font-weight:600;line-height:20px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bars i{height:4px;border-radius:999px;background:#D5E0D8;display:block}
+.bars i.on{background:#144733}
+.pn{background:#144733;position:relative;overflow:hidden;isolation:isolate;color:#fff;border-radius:14px;display:flex;flex-direction:column;justify-content:center;padding:0 96px;gap:40px}
+.pn h2{font-size:24px;line-height:36px;font-weight:700}
+.pn .row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid #2F6B4C;font-size:16px;line-height:24px;color:#C9DDD0}
+.pn .row.now{color:#fff;font-weight:600}.pn .row.now b{color:#84CA23}
+.pn .row b{font-weight:600;color:#fff}
+.pn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.pn li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:24px;color:#E6F0E9}
+.pn .ill{height:180px;border-radius:14px;background:#1E5A41;display:grid;place-items:center;font-size:14px;color:#C9DDD0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{width:20px;height:20px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;box-sizing:border-box}
+
+/* brand colour pass 2026-12-14: green #144733, lime #84CA23 (accents/fills only, never text on white) */
+h1,h2,h3,.h2{color:#144733}
+.pn h1,.pn h2,.pn h3,.band h1,.band h2,.band h3{color:#fff}
+.band p{color:#E6F0E9!important}.band a:not(.btn){color:#fff}
+.band .btn{background:#84CA23!important;border-color:#84CA23!important;color:#144733!important}
+.band .btn:hover{color:#144733}
+</style>
+</helmet>
+<div style="width:375px;min-height:960px;background:#fff;display:flex;flex-direction:column"><header style="display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;border-bottom:1px solid #D5E0D8"><a href="#" aria-label="Greenwich homepage" style="display:flex;align-items:center;flex:none;text-decoration:none;min-height:44px"><img src="/_blob/c291876ca5a9c536e43d5e1c326fe32e" alt="" style="height:32px;width:auto;display:block"></a><a class="lnk" href="#" style="padding:0 8px;font-size:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="1.8" aria-hidden="true" style="flex:none"><path d="M15 5l-7 7 7 7"></path></svg>Homepage</a></header><main style="flex:1;padding:24px 16px 32px;display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:8px"><h1 style="font-size:24px;line-height:1.25;font-weight:700">Logging in is paused</h1><p style="font-size:16px;line-height:24px;color:#2B3A32">You entered the wrong code too many times. To keep your account safe, we've paused logging in for <strong>[30 minutes]</strong>.</p></div><div role="alert" class="box" style="background:#EDF3EE;border:2px solid #144733"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="2" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><div style="display:flex;flex-direction:column;gap:4px"><p style="font-weight:700;font-size:16px;line-height:24px">Try again after [11:20 AM]</p><p>Your money and your account are safe. If you didn't try to log in, call us straight away.</p></div></div><div style="display:flex;flex-direction:column;gap:8px"><a class="btn" href="#">Back to homepage</a><a class="btn sec" href="#">Call us on [0700 000 0000]</a></div><p style="font-size:14px;line-height:20px;color:#2B3A32">Or visit any branch with a valid ID. <a href="#" style="font-weight:600">Get help</a></p></main><footer style="padding:16px;border-top:1px solid #E4ECE6;font-size:14px;line-height:20px;color:#4A5A51">Secured by Greenwich Bank · © 2026</footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

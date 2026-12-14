@@ -1,0 +1,496 @@
+REQUEST FOR PROPOSAL (RFP)
+Development and Implementation of an End-to-End Retail Credit Origination, Decisioning and Management Application
+1.0 Introduction and background
+Greenwich Bank Limited (the “Bank”) seeks proposals from suitably qualified and experienced technology solution providers for the design, development, implementation, integration and ongoing support of an intelligent retail credit application that will automate the Bank’s retail lending activities on an end-to-end basis.
+As part of its growth strategy, the Bank intends to leverage technology, data analytics and robust credit assessment methodologies to expand its retail lending business, improve customer experience, reduce credit turnaround time, optimise operating costs and maintain satisfactory credit portfolio quality.
+The proposed application shall enable the Bank to originate, assess, approve, document, disburse, monitor and recover retail loans with minimal human intervention, subject to the Bank’s approved credit policies, risk appetite, delegated approval authorities and applicable regulatory requirements.
+A critical requirement of the application is the deployment of credible, empirically validated, transparent and explainable credit decisioning algorithms capable of assessing borrowers’ creditworthiness, estimating their probability of default, determining appropriate credit limits and recommending suitable loan terms.
+The application is expected to support straight-through processing of eligible retail credit applications while providing an appropriate workflow for the review and approval of applications requiring manual intervention.
+2.0 Objectives of the project
+The principal objectives of the project are to:
+Automate the entire retail credit lifecycle, from customer onboarding and loan application to disbursement, repayment, monitoring and recovery.
+Deploy robust, data-driven credit decisioning algorithms that support consistent and reliable credit decisions.
+Significantly reduce the turnaround time for processing retail credit applications.
+Enable straight-through processing and automated disbursement of qualifying retail loans.
+Improve the quality of the Bank’s retail credit portfolio and minimise credit losses.
+Enable risk-based loan pricing, credit limit determination and loan tenor optimisation.
+Reduce operational risks arising from manual credit processing, documentation and disbursement.
+Enhance fraud detection and prevention capabilities within the retail lending process.
+Provide real-time visibility into retail credit exposures, portfolio performance and emerging credit risks.
+Provide a scalable technology platform capable of supporting the Bank’s retail lending growth strategy and the introduction of new lending products.
+Ensure compliance with the Bank’s internal policies and applicable legal and regulatory requirements.
+3.0 Scope of retail credit products
+The proposed application shall be configurable to support existing and future retail credit products, including but not limited to:
+S/N
+Credit product
+Description
+1
+Salary advances
+Short-term advances against expected salary inflows.
+2
+Digital and nano loans
+Small-ticket, short-tenor loans processed through digital channels.
+The application shall allow authorised Bank personnel to configure new products and amend existing product parameters without requiring substantial changes to the underlying application source code.
+4.0 Expected end-to-end retail credit process
+The proposed application shall support the following integrated credit process:
+Indicative retail credit origination, decisioning, disbursement and servicing workflow.
+5.0 Detailed functional requirements
+5.1 Customer onboarding and loan origination
+The application shall:
+Support loan applications from existing and prospective customers.
+Support integration with the Bank’s mobile banking application, internet banking platform, website and approved third-party channels.
+Facilitate digital onboarding and electronic Know Your Customer (e-KYC) verification.
+Validate customer identity using BVN, NIN and other approved identification mechanisms.
+Automatically retrieve existing customer information from the Bank’s core banking application.
+Allow customers to upload supporting documents electronically.
+Support optical character recognition and automated document verification, where applicable.
+Enable customers to track the status of their loan applications in real time.
+Obtain and retain appropriate customer consent for the retrieval and processing of personal and financial information.
+Detect duplicate applications and existing customer indebtedness.
+5.2 Customer eligibility assessment
+The application shall incorporate a configurable eligibility assessment engine capable of screening prospective borrowers against the Bank’s approved lending criteria.
+The eligibility criteria shall include, where applicable:
+Minimum and maximum borrower age.
+Minimum monthly income.
+Cash flow patterns and evidence of regular cash flows 
+Knowledge of the customer’s lifestyle 
+Employment status and length of employment.
+Consistency and frequency of salary inflows.
+Length of banking relationship.
+Existing indebtedness and repayment obligations.
+Credit bureau status and repayment history.
+Debt service-to-income ratio.
+Customer risk classification.
+Fraud, sanctions and other relevant adverse indicators.
+Product-specific eligibility requirements.
+The Bank shall be able to configure mandatory rejection criteria, conditional approval criteria and circumstances requiring manual review.
+5.3 Data aggregation and verification
+The application shall be capable of retrieving, consolidating and analysing information from multiple internal and external data sources.
+Data source
+Expected information
+Core banking application
+Account balances, transaction history, existing loans and customer information.
+Credit bureaus
+Credit history, outstanding obligations, defaults, repayment behaviour and credit scores.
+Bank statement analysis platforms
+Income, expenditure, cash flow patterns and financial commitments.
+Identity verification platforms
+BVN, NIN and customer identity verification.
+Fraud detection platforms
+Suspicious activities, identity inconsistencies and fraud indicators.
+Internal customer databases
+Historical customer behaviour and relationship information.
+Approved payment platforms
+Repayment mandates and payment transaction information.
+Approved alternative data sources
+Relevant, lawfully obtained information that demonstrates predictive value.
+The application shall incorporate data quality controls, data validation rules, reconciliation mechanisms and procedures for handling missing, inconsistent or unreliable information.
+Critical data verification failures shall prevent automated approval or disbursement until appropriately resolved.
+5.4 Automated bank statement and cash flow analysis
+The application shall be capable of analysing customer bank statements and transaction histories to determine:
+Average monthly income and verified recurring inflows.
+Stability and consistency of income.
+Average monthly expenditure and disposable income.
+Existing loan repayment obligations.
+Cash flow volatility and financial resilience.
+Frequency of returned payments and failed repayment transactions.
+Recurring financial commitments.
+Unusual transactions and potential circular fund movements.
+Dependence on short-term borrowing.
+Evidence of financial distress.
+Sustainable repayment capacity.
+The application shall distinguish genuine income from inter-account transfers, loan proceeds, one-off credits and other non-recurring inflows to avoid overstating a customer’s repayment capacity.
+5.6 Intelligent credit scoring and decisioning engine
+The credit decisioning engine shall constitute a core component of the proposed application.
+The vendor shall develop or deploy a scientifically sound, statistically robust and empirically validated credit scoring model that uses relevant borrower characteristics, financial information and behavioural data to assess the creditworthiness of prospective borrowers.
+The engine shall, at a minimum, provide the following outputs:
+Decisioning output
+Description
+Credit score
+Numerical representation of the borrower's creditworthiness.
+Probability of Default (PD)
+Estimated likelihood of default over a defined period.
+Risk rating
+Classification of the borrower into approved risk categories.
+Maximum eligible loan amount
+Maximum loan amount supported by the borrower's repayment capacity and risk profile.
+Recommended tenor
+Appropriate repayment period based on affordability and risk.
+Credit decision
+Approve, conditionally approve, refer or decline.
+Decision rationale
+Key factors influencing the credit decision.
+Decision confidence
+Indicator of data sufficiency and the reliability of the assessment.
+5.7 Loan affordability and limit determination
+The application shall automatically determine the maximum loan amount that a customer can reasonably service, taking into consideration:
+Verified monthly income.
+Existing debt obligations.
+Minimum residual income requirements.
+Approved debt service-to-income ratio.
+Employer risk classification.
+Borrower credit score and probability of default.
+Applicable interest rates.
+Requested loan tenor.
+Product-specific exposure limits.
+Aggregate exposure to the borrower.
+The application shall prevent the granting of loans beyond the customer’s demonstrated repayment capacity, irrespective of the customer's credit score.
+The engine shall also be capable of recommending alternative loan amounts and tenors where the customer's original request cannot be accommodated.
+5.8 Credit policy and business rules engine
+The application shall incorporate a configurable business rules engine that operates in conjunction with the statistical credit scoring model.
+Authorised Bank personnel shall be able to independently configure the following:
+Product eligibility criteria.
+Minimum acceptable credit scores.
+Maximum acceptable probability of default.
+Debt service-to-income limits.
+Single obligor and aggregate exposure limits.
+Sector and portfolio concentration limits.
+Loan pricing and tenor parameters.
+The rules engine shall support version control, effective dates, maker-checker controls, approval workflows, simulation of proposed changes and comprehensive audit trails.
+Changes to credit policy parameters shall not require the intervention of the vendor for routine configuration.
+5.9 Automated credit approval and workflow management
+The application shall support the following decision categories:
+Decision
+Processing requirement
+Automatic approval
+Eligible applications meeting all approved decisioning criteria.
+Conditional approval
+Applications requiring fulfilment of specified conditions.
+Manual referral
+Applications requiring additional assessment or approval.
+Automatic decline
+Applications that fail mandatory lending criteria, subject to applicable legal safeguards.
+Deferred decision
+Applications for which critical information is unavailable or cannot be verified.
+The application shall support:
+Straight-through processing within approved limits.
+Multiple levels of approval based on delegated authorities.
+Escalation of policy exceptions.
+Maker-checker controls for manual decisions.
+Automated notifications and reminders for pending approvals.
+Turnaround time monitoring.
+Human review and reconsideration of automated decisions.
+Automated generation of credit assessment reports.
+Manual overrides shall be restricted to authorised personnel and subject to the Bank's approved credit governance framework.
+5.10 Loan documentation and offer acceptance
+Upon approval of a credit application, the application shall automatically:
+Generate loan offer letters using approved templates.
+Generate loan agreements and other relevant security documentation.
+Disclose interest rates, fees, applicable charges and total repayment obligations.
+Generate repayment schedules.
+Facilitate electronic acceptance and execution of loan documentation.
+Obtain applicable direct debit and repayment mandates.
+Verify the fulfilment of conditions precedent to disbursement.
+Retain executed documents in an electronic document management system.
+Communicate the approved loan terms to the customer.
+The application shall maintain evidence of customer acceptance, including relevant timestamps and authentication records.
+5.11 Automated loan booking and disbursement
+The proposed application shall facilitate seamless and fully automated loan booking and disbursement through integration with the Bank’s core banking application.
+Prior to disbursement, the application shall automatically confirm that:
+The credit approval remains valid.
+All conditions precedent to disbursement have been fulfilled.
+The customer has accepted the loan offer.
+All required documentation has been executed.
+Applicable repayment mandates have been successfully established.
+The beneficiary account has been verified.
+The proposed disbursement is within applicable customer, product and portfolio limits.
+No material adverse change has occurred in the customer's risk profile.
+All applicable fraud prevention and transaction control checks have been completed.
+Following successful validation, the application shall automatically:
+Create the loan account on the core banking application.
+Book the facility using the approved terms.
+Disburse the approved loan amount to the designated account or approved beneficiary.
+Generate applicable accounting entries.
+Establish the repayment schedule.
+Notify the customer of successful disbursement.
+Update the customer's aggregate credit exposure.
+Generate the relevant transaction and reconciliation reports.
+The application shall incorporate controls to prevent duplicate disbursements, partial processing, unauthorised disbursements and inconsistencies between the credit application and the core banking system.
+Failed or incomplete disbursements shall be automatically identified, reconciled and escalated for resolution.
+5.12 Loan servicing and administration
+The application shall support post-disbursement loan administration through direct functionality or integration with the Bank's core banking application.
+The functionalities shall include:
+Loan balance enquiry.
+Repayment schedule management.
+Automated repayment processing.
+Interest and fee administration.
+Partial and full early repayments.
+Loan liquidation.
+Loan restructuring and rescheduling.
+Loan top-up and renewal.
+Generation of loan statements.
+Customer notifications and repayment reminders.
+Management of customer complaints and disputes.
+Loan amendments shall be subject to appropriate authorisation and audit controls.
+5.13 Credit monitoring and early warning system
+The application shall incorporate an automated early warning system capable of identifying actual and potential deterioration in the creditworthiness of borrowers.
+Early warning indicators shall include:
+Delayed or discontinued salary inflows.
+Significant reductions in income.
+Missed loan repayments.
+Failed direct debit transactions.
+Increased external indebtedness.
+Deterioration in credit bureau information.
+Material changes in account turnover.
+Increased frequency of short-term borrowing.
+Deterioration in behavioural credit scores.
+The system shall periodically reassess borrowers' risk profiles using updated financial and behavioural information.
+Early warning alerts shall be categorised according to severity and automatically assigned to the appropriate personnel for necessary action.
+5.14 Loan collections and recovery
+The application shall support an automated collections and recovery framework covering both performing and delinquent retail credit exposures.
+The functionalities shall include:
+Pre-due-date repayment reminders.
+Automated repayment deductions based on valid mandates.
+Direct debit integration.
+Global Standing Instruction (GSI) integration.
+Delinquency classification and ageing.
+Collection prioritisation based on borrower risk profiles.
+Automated assignment of delinquent accounts to recovery officers.
+Management of promises to pay.
+Recovery action tracking.
+Restructuring and settlement workflows.
+6.0 Credit decisioning algorithm and model requirements
+Given the importance of the credit decisioning engine to the sustainability of the Bank's retail lending business, vendors shall provide detailed information on the proposed credit assessment methodology, underlying algorithms and evidence of their predictive performance.
+6.1 Acceptable credit modelling methodologies
+The Bank shall consider solutions incorporating one or a combination of the following methodologies:
+Methodology
+Potential application
+Logistic regression
+Traditional credit scorecards and probability of default estimation.
+Weight of Evidence and Information Value
+Variable assessment and interpretable scorecard development.
+Gradient boosting models
+Identification of complex and non-linear credit risk relationships.
+Random forest
+Credit risk classification and predictive analytics.
+Decision trees
+Transparent borrower segmentation and decisioning.
+Cash flow-based scoring
+Assessment of repayment capacity using transaction data.
+Behavioural scoring
+Post-disbursement credit risk reassessment.
+Ensemble models
+Combination of multiple models to enhance predictive accuracy.
+Statistical anomaly detection
+Identification of suspicious transactions and potential fraud.
+The vendor shall justify the selection of its proposed methodology, taking into consideration predictive accuracy, explainability, robustness, data availability, implementation complexity and suitability for the Nigerian retail credit market.
+A solution that relies exclusively on arbitrary weightings, subjective assessments or static eligibility rules without empirical evidence of predictive performance shall not satisfy the Bank's requirements for an intelligent credit decisioning engine.
+Similarly, a proprietary black-box algorithm whose methodology, performance and decision rationale cannot be independently assessed shall not be acceptable.
+6.2 Proposed credit decisioning architecture
+The predictive model assesses borrower risk, while the policy engine enforces the Bank's risk appetite and lending requirements.
+The application shall maintain a clear distinction between the following:
+Predictive risk model: Estimates the likelihood of borrower default.
+Credit policy engine: Determines compliance with the Bank's approved credit policies.
+Affordability engine: Determines the customer's sustainable repayment capacity.
+Credit limit and pricing engine: Determines appropriate exposure levels and risk-adjusted pricing.
+Fraud detection engine: Identifies potentially fraudulent applications.
+Decision orchestration engine: Consolidates the outputs of the various modules into a final credit decision.
+A favourable credit score shall not override mandatory credit policy restrictions, fraud controls or affordability requirements.
+6.3 Model development and calibration
+The vendor shall be responsible for developing, adapting or calibrating the proposed credit models to reflect the Bank's target customer segments and the characteristics of the Nigerian lending environment.
+The model development process shall include:
+Assessment of available internal and external historical credit data.
+Definition of default and the applicable performance observation period.
+Data cleansing and quality assessment.
+Exploratory data analysis.
+Identification and selection of predictive variables.
+Feature engineering.
+Model development and training.
+Out-of-sample and out-of-time testing.
+Probability of default calibration.
+Sensitivity analysis and stress testing.
+Independent model validation support.
+Documentation and implementation.
+Ongoing performance monitoring and recalibration.
+Where the Bank does not have sufficient historical retail credit data, the vendor shall propose an alternative model development approach using credible external datasets, lawfully obtained credit bureau information or relevant pooled historical lending data.
+The vendor shall demonstrate the relevance and representativeness of such data to the Bank's target market.
+An externally developed model shall be subject to local validation and a controlled lending pilot before unrestricted deployment.
+6.4 Model performance and validation standards
+The vendor shall provide evidence of the predictive performance of the proposed models using relevant statistical measures.
+The following indicative benchmarks are proposed for consideration during model development and validation:
+6.5 Credit model explainability
+The vendor shall ensure that the proposed models are sufficiently transparent to enable the Bank to understand, challenge and independently validate their outputs.
+The application shall:
+Identify the key factors influencing individual credit decisions.
+Provide meaningful reasons for declined applications.
+Explain material changes in credit scores.
+Identify the relative importance of predictive variables.
+Support appropriate explainability techniques, including SHAP values, where relevant.
+Enable the reconstruction of historical credit decisions.
+Maintain records of input data, model versions, policy rules and decision outputs.
+Enable authorised Bank personnel to investigate and challenge model recommendations.
+The vendor shall not rely on proprietary intellectual property restrictions as a basis for preventing meaningful model validation or regulatory examination.
+Generative artificial intelligence or large language models shall not independently determine customer creditworthiness, probability of default or final lending decisions without a separately validated credit risk methodology.
+6.6 Model risk management and governance
+The application shall support the Bank's model risk management framework through:
+A centralised model inventory.
+Model version control.
+Documented model ownership.
+Independent validation workflows.
+Model approval and deployment controls.
+Ongoing model performance monitoring.
+Data and model drift detection.
+Monitoring of credit decision overrides.
+Periodic back-testing.
+Champion-challenger model testing.
+Controlled model recalibration.
+Model rollback capabilities.
+Emergency suspension of automated credit decisioning.
+No model shall be deployed, materially amended or replaced in the production environment without the Bank's formal approval.
+Any model retraining or recalibration shall be subject to appropriate validation and approval. Uncontrolled self-learning or automatic modification of production decisioning parameters shall not be permitted.
+6.8 Portfolio-level decision optimisation
+In addition to individual borrower assessment, the application shall incorporate portfolio-level controls to ensure that new loan approvals do not result in breaches of the Bank's risk appetite.
+The system shall provide the capability to simulate the impact of changes in credit score cut-offs, affordability thresholds, pricing and eligibility rules on approval rates, expected credit losses and portfolio profitability.
+7.0 System integration requirements
+The proposed application shall adopt an API-driven architecture to facilitate seamless integration with the Bank's existing and future technology infrastructure.
+System
+Integration requirement
+Core banking application
+Customer information, loan booking, disbursement, balances, repayments and accounting entries.
+Mobile and internet banking
+Loan applications, offers, acceptance and loan servicing.
+Credit bureaus
+Credit checks, credit reports and applicable credit reporting.
+BVN and NIN verification platforms
+Customer identity verification through authorised channels.
+Bank statement analysis platforms
+Transaction retrieval and financial assessment.
+Payment and switching platforms
+Disbursement and repayment processing.
+Direct debit and GSI platforms
+Repayment mandates and eligible recovery transactions.
+AML and fraud monitoring systems
+Customer screening and suspicious activity detection.
+Document management system
+Storage and retrieval of credit documentation.
+Data warehouse
+Portfolio reporting, analytics and model development.
+Email and SMS gateways
+Automated notifications and alerts.
+General ledger
+Accounting entries and transaction reconciliation.
+IFRS 9 impairment system
+Provision of relevant credit risk and portfolio information.
+Identity and access management system
+Authentication, authorisation and access control.
+The vendor shall provide detailed API documentation, interface specifications, integration dependencies, data mapping requirements and integration testing procedures.
+The application shall support appropriate mechanisms for handling third-party service unavailability without compromising credit decisioning or transaction integrity.
+8.0 Reporting, analytics and management dashboards
+The application shall provide real-time and periodic reporting capabilities for Management, Risk Management, Credit, Business Development, Finance, Operations, Compliance and Internal Audit.
+The reporting capabilities shall include:
+Reporting category
+Key metrics
+Loan origination
+Applications received, approved, declined, referred and abandoned.
+Operational efficiency
+Turnaround time, straight-through processing rate and pending applications.
+Credit decisioning
+Credit score distribution, approval rates, rejection reasons and overrides.
+Disbursements
+Loan volume, value, product distribution and failed disbursements.
+Vintage analysis
+Loan performance by origination month, cohort and product.
+Concentration risk
+Exposure by employer, industry, product and risk grade.
+Profitability
+Interest income, fees, expected losses and risk-adjusted returns.
+Collections
+Recovery rates, cure rates, roll rates and promises to pay.
+Model performance
+AUC, Gini, KS, calibration, drift and observed default rates.
+Fraud
+Suspicious applications, confirmed fraud and fraud losses.
+The dashboards shall support drill-down capabilities, configurable filters, automated report scheduling and export to Excel, CSV and PDF.
+9.0 Information security and data protection requirements
+The proposed application shall comply with the Bank's information security policies and applicable cybersecurity and data protection requirements.
+The minimum security requirements shall include:
+Role-based access control.
+Multi-factor authentication.
+Segregation of duties.
+Encryption of data at rest and in transit.
+Secure API authentication.
+Privileged access management.
+Comprehensive and tamper-evident audit trails.
+Secure software development practices.
+Vulnerability assessment and penetration testing.
+Real-time security monitoring.
+Data masking in non-production environments.
+Protection against unauthorised data extraction.
+Secure backup and disaster recovery arrangements.
+Configurable data retention and deletion policies.
+Security incident detection and notification.
+Third-party and subcontractor access controls.
+The vendor shall disclose the proposed data hosting locations, data processing arrangements, cloud service providers and any third parties that will have access to the Bank's data.
+The Bank's customer data shall not be used to train models for other organisations or for purposes unrelated to the contracted services without the Bank's express authorisation and an appropriate lawful basis.
+10.0 Regulatory and compliance requirements
+The proposed application shall comply with applicable Nigerian banking, consumer protection, cybersecurity and data protection laws and regulations, including, where applicable:
+Banks and Other Financial Institutions Act, 2020.
+CBN Prudential Guidelines and relevant circulars.
+CBN Consumer Protection Framework and Regulations.
+Nigeria Data Protection Act, 2023.
+Nigeria Data Protection Act General Application and Implementation Directive, 2025.
+Credit Reporting Act, 2017.
+Applicable CBN credit bureau and GSI requirements.
+Applicable anti-money laundering and counter-terrorism financing regulations.
+Applicable CBN cybersecurity and technology outsourcing requirements.
+Relevant financial reporting requirements.
+The application shall support responsible lending, transparent disclosure of loan terms and appropriate customer complaint resolution mechanisms, consistent with the CBN's consumer protection requirements. 
+Central Bank of Nigeria+1
+In particular, the vendor shall demonstrate how the application will enable the Bank to comply with Section 37 of the Nigeria Data Protection Act, 2023, regarding decisions based solely on automated processing that significantly affect individuals.
+The application shall support applicable exceptions and safeguards, including meaningful human intervention, the ability of customers to challenge decisions and appropriate explanations of automated decisions. It shall also support the Bank's data protection impact assessment processes. 
+11.0 Technical and non-functional requirements
+11.1 System architecture
+The proposed application shall:
+Adopt a modular, scalable and service-oriented architecture.
+Support deployment on-premises, in an approved cloud environment or through a hybrid architecture.
+Support independent scaling of the credit decisioning engine.
+Support secure integration through documented APIs.
+Provide separate development, testing, staging and production environments.
+Support automated monitoring and system health checks.
+Minimise dependence on proprietary infrastructure.
+Support the introduction of additional credit products and distribution channels.
+12.0 Indicative implementation timeline
+The vendor shall propose a realistic implementation timeline, with clear milestones, dependencies, deliverables and resource requirements.
+The Bank envisages an indicative implementation period of approximately six months, subject to the complexity of integrations, availability of historical credit data and model readiness.
+13.0 Support, maintenance and service-level agreements
+The vendor shall provide comprehensive post-implementation support covering both the application and the credit decisioning models.
+The vendor shall provide a minimum warranty period of 12 months following production acceptance.
+The proposed service-level requirements are as follows:
+Incident severity
+Description
+Response time
+Target restoration or workaround
+Severity 1
+Complete system outage or critical transaction failure
+15 minutes
+2 hours
+Severity 2
+Major functionality unavailable
+30 minutes
+4 hours
+Severity 3
+Partial functionality impairment
+2 hours
+24 hours
+Severity 4
+Minor issue or general enquiry
+4 business hours
+3 business days
+The vendor shall provide 24-hour support for critical production incidents.
+Support arrangements shall also include periodic application upgrades, regulatory updates, security patches, model performance reviews, approved model recalibration and technical assistance.
+The service-level agreement shall include appropriate service credits or other contractual remedies for persistent failure to meet agreed service standards.
+14.0 Intellectual property, data ownership and vendor exit arrangements
+All customer information, transaction data, application records, credit decisions and Bank-specific business configurations generated or processed under the project shall remain the property of the Bank.
+The vendor shall clearly specify:
+Ownership of the underlying application source code.
+Ownership and usage rights relating to customised software components.
+Ownership and usage rights relating to Bank-specific credit scoring models.
+Licensing arrangements for third-party software.
+Access rights to model documentation and implementation logic.
+Source code escrow arrangements, where applicable.
+Rights to continue using the application following termination.
+Data migration and portability arrangements.
+Vendor exit and transition support.
+The Bank shall seek ownership or perpetual usage rights over bespoke components and credit models developed specifically for the Bank, subject to agreed intellectual property arrangements.
+The vendor shall ensure that the Bank can retrieve its data in standard, machine-readable formats without unreasonable restrictions or costs.
+The application shall be designed to minimise vendor lock-in.

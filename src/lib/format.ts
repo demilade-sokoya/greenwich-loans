@@ -1,0 +1,34 @@
+const TZ = "Africa/Lagos";
+
+/** Kobo (integer) to "₦1,234.50". Whole-naira values show no decimals. */
+export function formatNaira(kobo: number): string {
+  if (!Number.isInteger(kobo)) throw new RangeError(`formatNaira needs integer kobo, got ${kobo}`);
+  const abs = Math.abs(kobo);
+  const whole = new Intl.NumberFormat("en-US").format(Math.floor(abs / 100));
+  const rem = abs % 100;
+  return `${kobo < 0 ? "-" : ""}₦${whole}${rem ? `.${String(rem).padStart(2, "0")}` : ""}`;
+}
+
+function lagosParts(value: string | Date, options: Intl.DateTimeFormatOptions) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) throw new RangeError(`Not a date: ${String(value)}`);
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: TZ, ...options }).formatToParts(date);
+  return Object.fromEntries(parts.map((p) => [p.type, p.value]));
+}
+
+/** "25 Dec 2026", in Lagos time. */
+export function formatDate(value: string | Date): string {
+  const p = lagosParts(value, { day: "numeric", month: "short", year: "numeric" });
+  return `${p.day} ${p.month} ${p.year}`;
+}
+
+/** "25 Dec 2026, 12:30 AM", in Lagos time. */
+export function formatDateTime(value: string | Date): string {
+  const p = lagosParts(value, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
+  return `${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute} ${p.dayPeriod}`;
+}
+
+/** 2 -> "2%", 3 with { per: "month" } -> "3% a month". */
+export function formatPercent(n: number, opts: { per?: string } = {}): string {
+  return `${n}%${opts.per ? ` a ${opts.per}` : ""}`;
+}

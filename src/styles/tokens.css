@@ -1,0 +1,182 @@
+/*
+ * Greenwich retail loans: design tokens
+ * Source: project decisions of 2026-12-14 (colour pass + slop audit fixes).
+ * Two layers:
+ *   1. RAW brand values (--green-900, --lime-500, ...). Only this file may use them.
+ *   2. SEMANTIC tokens (--color-bg, --color-primary, --chip-*, --band-*). Components use these only,
+ *      never a raw variable and never a hex value. Dark mode is planned: never assume a light background.
+ * Contrast notes are measured on white (#FFFFFF) unless stated.
+ */
+
+/* ---------- 1. Raw brand values ---------- */
+:root {
+  --green-950: #0F3727;   /* derived: hover/pressed */
+  --green-900: #144733;   /* dark green: primary buttons, headings, links, tooltips, active nav. 10.6:1 */
+  --green-700: #2F6B4C;
+  --green-100: #C9DDD0;
+  --green-50: #E6F0E9;
+  --lime-500: #84CA23;    /* lime: FILL/ACCENT ONLY. 2.0:1 on white, never text or thin lines on white */
+  --lime-100: #EEF6E2;    /* lime tint */
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F4F8F0;
+  --neutral-100: #EDF3EE;
+  --neutral-200: #E4ECE6;
+  --neutral-300: #D5E0D8;
+  --neutral-500: #7A8A80; /* 3.6:1 on white (non-text 3:1 OK) */
+  --neutral-600: #5C6B62;
+  --neutral-700: #4A5A51;
+  --neutral-800: #2B3A32;
+  --neutral-900: #111111;
+  --red-700: #B42318;
+  --red-50: #FEF3F2;
+  /* Credit score bands (300-850): 500 = gauge fill, 100 = tint, 700 = text on tint (5.6-6.6:1) */
+  --score-poor-500: #E5484D;      --score-poor-100: #FDECEC;      --score-poor-700: #A32025;
+  --score-fair-500: #F08A3C;      --score-fair-100: #FEF1E6;      --score-fair-700: #9A4A0B;
+  --score-good-500: #F2C94C;      --score-good-100: #FEF8E1;      --score-good-700: #7A5B00;
+  --score-verygood-500: #3B8FD9;  --score-verygood-100: #EAF3FC;  --score-verygood-700: #175C9E;
+  --score-excellent-500: #2BB59A; --score-excellent-100: #E6F7F3; --score-excellent-700: #0E6B58;
+  /* Logo / ring SVGs carry their own older greens: use AS SUPPLIED, never recolour, light surfaces only. */
+}
+
+/* ---------- 2. Semantic tokens (light) ---------- */
+:root {
+  color-scheme: light;
+  --color-bg: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-soft: var(--neutral-100);
+  --color-tint: var(--lime-100);
+  --color-text: var(--neutral-900);           /* body text, and typed text in inputs (always explicit) */
+  --color-text-secondary: var(--neutral-800);
+  --color-text-muted: var(--neutral-700);     /* labels, meta */
+  --color-text-hint: var(--neutral-600);      /* hints only (14px) */
+  --color-border: var(--neutral-300);         /* card borders, unfilled gauge segments */
+  --color-divider: var(--neutral-200);
+  --color-control-border: var(--neutral-500); /* inputs, pending states */
+  --color-primary: var(--green-900);
+  --color-primary-hover: var(--green-950);
+  --color-on-primary: var(--neutral-0);
+  --color-on-primary-text: var(--green-50);
+  --color-on-primary-muted: var(--green-100);
+  --color-on-primary-divider: var(--green-700);
+  --color-accent: var(--lime-500);
+  --color-error: var(--red-700);              /* wrong code, input errors, overdue, Declined / Action needed */
+  --color-error-tint: var(--red-50);
+  --color-focus: var(--color-primary);
+  /* Chips: Active = lime fill with dark green text. The label carries the meaning, never colour alone. */
+  --chip-active-bg: var(--color-accent);
+  --chip-active-text: var(--color-primary);
+  --chip-error-bg: var(--color-error);
+  --chip-error-text: var(--color-on-primary);
+  --chip-neutral-bg: var(--color-surface);
+  --chip-neutral-text: var(--color-text);
+  --chip-pending-bg: var(--color-surface-soft);
+  --chip-border: var(--color-control-border);
+  /* Score bands: fill = gauge segment + dot, tint = row/chip background, text = label on tint. */
+  --band-poor-fill: var(--score-poor-500);           --band-poor-tint: var(--score-poor-100);           --band-poor-text: var(--score-poor-700);
+  --band-fair-fill: var(--score-fair-500);           --band-fair-tint: var(--score-fair-100);           --band-fair-text: var(--score-fair-700);
+  --band-good-fill: var(--score-good-500);           --band-good-tint: var(--score-good-100);           --band-good-text: var(--score-good-700);
+  --band-verygood-fill: var(--score-verygood-500);   --band-verygood-tint: var(--score-verygood-100);   --band-verygood-text: var(--score-verygood-700);
+  --band-excellent-fill: var(--score-excellent-500); --band-excellent-tint: var(--score-excellent-100); --band-excellent-text: var(--score-excellent-700);
+  --band-unfilled: var(--color-border);
+}
+
+/* ---------- 2b. Semantic tokens (dark) ---------- */
+/* TODO dark palette - pending design sign-off */
+[data-theme="dark"] {
+  color-scheme: light; /* flip to dark with the palette */
+  --color-bg: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-soft: var(--neutral-100);
+  --color-tint: var(--lime-100);
+  --color-text: var(--neutral-900);
+  --color-text-secondary: var(--neutral-800);
+  --color-text-muted: var(--neutral-700);
+  --color-text-hint: var(--neutral-600);
+  --color-border: var(--neutral-300);
+  --color-divider: var(--neutral-200);
+  --color-control-border: var(--neutral-500);
+  --color-primary: var(--green-900);
+  --color-primary-hover: var(--green-950);
+  --color-on-primary: var(--neutral-0);
+  --color-on-primary-text: var(--green-50);
+  --color-on-primary-muted: var(--green-100);
+  --color-on-primary-divider: var(--green-700);
+  --color-accent: var(--lime-500);
+  --color-error: var(--red-700);
+  --color-error-tint: var(--red-50);
+  --color-focus: var(--color-primary);
+  --chip-active-bg: var(--color-accent);
+  --chip-active-text: var(--color-primary);
+  --chip-error-bg: var(--color-error);
+  --chip-error-text: var(--color-on-primary);
+  --chip-neutral-bg: var(--color-surface);
+  --chip-neutral-text: var(--color-text);
+  --chip-pending-bg: var(--color-surface-soft);
+  --chip-border: var(--color-control-border);
+  --band-poor-fill: var(--score-poor-500);           --band-poor-tint: var(--score-poor-100);           --band-poor-text: var(--score-poor-700);
+  --band-fair-fill: var(--score-fair-500);           --band-fair-tint: var(--score-fair-100);           --band-fair-text: var(--score-fair-700);
+  --band-good-fill: var(--score-good-500);           --band-good-tint: var(--score-good-100);           --band-good-text: var(--score-good-700);
+  --band-verygood-fill: var(--score-verygood-500);   --band-verygood-tint: var(--score-verygood-100);   --band-verygood-text: var(--score-verygood-700);
+  --band-excellent-fill: var(--score-excellent-500); --band-excellent-tint: var(--score-excellent-100); --band-excellent-text: var(--score-excellent-700);
+  --band-unfilled: var(--color-border);
+}
+
+/* ---------- 3. Non-colour tokens ---------- */
+:root {
+  /* ---------- Type ---------- */
+  --font-body: var(--font-figtree), "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-heading: var(--font-newsreader), "Newsreader", Georgia, serif;  /* weight 500 only */
+  --font-weight-heading: 500;
+
+  --text-hint: 0.875rem;       /* 14px: hints and labels ONLY */
+  --text-body: 1rem;           /* 16px: anything the customer must read to proceed */
+  --text-title: 1.25rem;       /* 20px: card / panel titles */
+  --text-headline: 1.5rem;     /* 24px: headline, phone page title */
+  --text-page-title: 2rem;     /* 32px: desktop page title */
+  --text-hero: 2.25rem;        /* 36px: hero and key figures (Newsreader) */
+  --line-height-body: 1.5;
+  --line-height-heading: 1.2;
+  --measure: 70ch;             /* max line length for long-form text */
+  /* Numerals are tabular everywhere: font-variant-numeric: tabular-nums */
+
+  /* ---------- Radii ---------- */
+  --radius-chip: 8px;
+  --radius-control: 10px;      /* buttons, inputs, notices */
+  --radius-card: 14px;         /* cards, panels, dialogs */
+  --radius-pill: 999px;        /* pills, progress bars */
+  --radius-round: 50%;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* ---------- Targets ---------- */
+  --target-min: 44px;          /* every interactive element; small icons get an invisible 44px hit area */
+
+  /* ---------- Elevation ---------- */
+  /* Borders first. No gradients, glows, blur-glass or coloured shadows. */
+  --shadow-card: 0 1px 2px rgba(17, 40, 30, 0.04), 0 1px 3px rgba(17, 40, 30, 0.06);
+
+  /* ---------- Layout (mobile first) ---------- */
+  --content-narrow: 32rem;     /* forms and flows */
+  --content-wide: 75rem;       /* dashboard and homepage on desktop (1200px) */
+  --gutter: 16px;
+}
+
+/* Breakpoints (mobile first; use min-width only):
+   600px  -> tablet: wider cards, dialogs centred instead of bottom sheet
+   960px  -> desktop: top nav replaces bottom nav, two-column dashboard, side summary on offer
+   1280px -> large desktop: max content width
+   CSS custom properties can't be used inside @media, so mirror these in your Tailwind/config. */
+
+/* Body defaults */
+html { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: 100%; line-height: var(--line-height-body); }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-heading); line-height: var(--line-height-heading); color: var(--color-primary); }
+input, select, textarea { color: var(--color-text); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

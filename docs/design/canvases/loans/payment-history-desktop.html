@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment history · desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.h2{font-family:Newsreader,Georgia,serif;font-weight:500!important;letter-spacing:-.01em}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#111;background:#F4F8F0}
+a{color:#144733}a:hover{color:#4A5A51}
+h1,h2,h3,p{margin:0}
+.card{background:#fff;border:1px solid #D5E0D8;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.h2{font-size:24px;line-height:32px;font-weight:600}
+.lbl{font-size:14px;line-height:20px;color:#4A5A51}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.amt{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.i{width:44px;height:44px;margin:-12px -14px -12px -10px;padding:0;border:0;background:none;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.i::before{content:"i";width:14px;height:14px;border:1px solid #7A8A80;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font:600 9px/1 Figtree,sans-serif;color:#7A8A80}.i:hover::before,.i:focus-visible::before{border-color:#144733;color:#144733}
+.btn{min-height:48px;padding:0 24px;border-radius:10px;border:1.5px solid #144733;background:#144733;color:#fff;font:600 16px Figtree,sans-serif;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.btn2{background:#fff;color:#111}
+a.btn:hover{color:#fff}a.btn2:hover{color:#111}
+.chip{font-size:14px;line-height:16px;font-weight:600;padding:4px 8px;border-radius:999px;background:#E4ECE6;color:#144733;white-space:nowrap}
+.lnk{font-size:16px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #E4ECE6;gap:8px}
+.ph{background:#E4ECE6;border-radius:10px;flex:none}
+.i{position:relative}
+.i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 2px);right:-4px;width:240px;box-sizing:border-box;background:#144733;color:#fff;border-radius:10px;padding:12px;font:400 14px/20px Figtree,sans-serif;text-align:left;white-space:normal;z-index:20;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.i:hover::after,.i:focus::after{opacity:1;visibility:visible}
+.i.l::after{right:auto;left:50%;transform:translateX(-50%)}
+.banner{background:#FEF3F2;border:2px solid #B42318;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tile{background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.tag{font-size:14px;line-height:16px;font-weight:600;padding:2px 6px;border-radius:999px;border:1px solid #7A8A80;color:#2B3A32;white-space:nowrap}
+.cardlink{text-decoration:none;color:#111}
+.out{background:#fff;border:1px solid #7A8A80}
+.fc{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #7A8A80;background:#fff;color:#111;font:500 14px Figtree,sans-serif;white-space:nowrap;cursor:pointer;flex:none}
+.fc[aria-pressed="true"]{background:#144733;border-color:#144733;color:#fff;font-weight:600}
+.rc{min-height:44px;min-width:44px;padding:0 10px;border:1.5px solid #7A8A80;border-radius:10px;background:#fff;color:#111;font:600 14px Figtree,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;flex:none}
+.mi{min-height:48px;padding:0 16px;display:flex;align-items:center;gap:12px;color:#111;text-decoration:none;font-size:16px;border-top:1px solid #E4ECE6}
+
+/* brand colour pass 2026-12-14: green #144733, lime #84CA23 (accents/fills only, never text on white) */
+h1,h2,h3,.h2{color:#144733}
+.pn h1,.pn h2,.pn h3,.band h1,.band h2,.band h3{color:#fff}
+.band p{color:#E6F0E9!important}.band a:not(.btn){color:#fff}
+.band .btn{background:#84CA23!important;border-color:#84CA23!important;color:#144733!important}
+.band .btn:hover{color:#144733}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1100px;background:#F4F8F0;display:flex;flex-direction:column">
+<header style="background:#fff;border-bottom:1px solid #D5E0D8">
+<div style="max-width:1200px;margin:0 auto;height:72px;display:flex;align-items:center;gap:40px">
+<div style="display:flex;align-items:center;flex:none;text-decoration:none;min-height:44px"><img src="/_blob/a2e57da192be4b2e1856d4d1da32284d" alt="Greenwich Bank" style="height:32px;width:auto;display:block"></div>
+<nav aria-label="Main" style="display:flex;gap:8px;flex:1">
+<a href="#" style="min-height:44px;padding:0 12px;display:flex;align-items:center;text-decoration:none;color:#4A5A51">Home</a>
+<a href="D-Overview.dc.html" aria-current="page" style="min-height:44px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-weight:600;border-bottom:2px solid #144733">Loans</a>
+</nav>
+<button aria-label="Notifications" style="width:44px;height:44px;border:0;background:none;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></button>
+<button aria-label="Account menu for Tolu Adeyemi" aria-haspopup="menu" aria-expanded="false" style="height:44px;padding:0 4px;border:0;background:none;display:flex;align-items:center;gap:4px;cursor:pointer"><span style="width:36px;height:36px;border-radius:50%;background:#84CA23;display:grid;place-items:center;font:600 14px Figtree,sans-serif;color:#144733">TA</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</header>
+<main style="width:1200px;margin:0 auto;padding:40px 0 48px;display:flex;flex-direction:column;gap:32px;flex:1">
+<nav aria-label="Breadcrumb" class="lbl"><a href="D-Overview.dc.html">Loans</a> / Payment history</nav>
+<div style="display:flex;flex-direction:column;gap:4px"><h1 style="font-size:32px;line-height:48px;font-weight:700">Payment history</h1><p class="lbl">Every payment you have made, across all your loans</p></div>
+<section aria-labelledby="flt-h" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<h2 id="flt-h" class="lbl" style="font-weight:600;color:#2B3A32">Filter by loan</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="fc" aria-pressed="{{p_all}}" onClick="{{f_all}}">All loans</button>
+<button class="fc" aria-pressed="{{p_dl}}" onClick="{{f_dl}}">Digital loan · active</button>
+<button class="fc" aria-pressed="{{p_sa}}" onClick="{{f_sa}}">Salary advance · active</button>
+<button class="fc" aria-pressed="{{p_pdl}}" onClick="{{f_pdl}}">Digital loan · Mar–Jun 2026</button>
+<button class="fc" aria-pressed="{{p_psa}}" onClick="{{f_psa}}">Salary advance · Dec 2025</button>
+</div>
+</section>
+<section class="card" style="padding:24px" aria-labelledby="list-h">
+<div class="row"><h2 id="list-h" class="h2">Payments</h2><span class="lbl">{{countText}} · newest first</span></div>
+<div role="table" aria-label="Payments" style="display:flex;flex-direction:column;font-size:16px">
+<div role="row" class="lbl" style="display:grid;grid-template-columns:130px minmax(0,1.6fr) minmax(0,1.3fr) minmax(0,1fr) 72px 150px 128px;gap:16px;align-items:center;padding:8px 0"><span role="columnheader">Date</span><span role="columnheader">Loan</span><span role="columnheader">Payment</span><span role="columnheader">How</span><span role="columnheader">Status</span><span role="columnheader" style="text-align:right">Amount</span><span role="columnheader" style="text-align:right">Receipt</span></div>
+<sc-if value="{{r1}}" hint-placeholder-val="{{ true }}"><div role="row" style="display:grid;grid-template-columns:130px minmax(0,1.6fr) minmax(0,1.3fr) minmax(0,1fr) 72px 150px 128px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #E4ECE6"><span role="cell" style="font-weight:600">15 Nov 2026</span><span role="cell" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag">Digital loan</span><span class="lbl">Oct 2026 – Jan 2027</span></span><span role="cell">Payment 1 of 3</span><span role="cell">Direct debit</span><span role="cell"><span class="chip">Paid</span></span><span role="cell" style="text-align:right"><span class="amt">₦65,400 <button class="i" aria-label="Why is this ₦65,400?" data-tip="₦60,000 of your loan (₦180,000 ÷ 3) plus ₦5,400 interest (3% a month on ₦180,000). Taken by direct debit from your account ending 4821."></button></span></span><span role="cell" style="text-align:right"><button class="rc" aria-label="Download receipt for ₦65,400 paid 15 Nov 2026"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="2" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg>Receipt</button></span></div></sc-if>
+<sc-if value="{{r2}}" hint-placeholder-val="{{ true }}"><div role="row" style="display:grid;grid-template-columns:130px minmax(0,1.6fr) minmax(0,1.3fr) minmax(0,1fr) 72px 150px 128px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #E4ECE6"><span role="cell" style="font-weight:600">15 Jun 2026</span><span role="cell" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag">Digital loan</span><span class="lbl">Mar – Jun 2026</span></span><span role="cell">Final payment, 3 of 3</span><span role="cell">Direct debit</span><span role="cell"><span class="chip">Paid</span></span><span role="cell" style="text-align:right"><span class="amt">₦54,500 <button class="i" aria-label="Why is this ₦54,500?" data-tip="₦50,000 of your loan (₦150,000 ÷ 3) plus ₦4,500 interest (3% a month on ₦150,000). Taken by direct debit from your account ending 4821."></button></span></span><span role="cell" style="text-align:right"><button class="rc" aria-label="Download receipt for ₦54,500 paid 15 Jun 2026"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="2" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg>Receipt</button></span></div></sc-if>
+<sc-if value="{{r3}}" hint-placeholder-val="{{ true }}"><div role="row" style="display:grid;grid-template-columns:130px minmax(0,1.6fr) minmax(0,1.3fr) minmax(0,1fr) 72px 150px 128px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #E4ECE6"><span role="cell" style="font-weight:600">15 May 2026</span><span role="cell" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag">Digital loan</span><span class="lbl">Mar – Jun 2026</span></span><span role="cell">Payment 2 of 3</span><span role="cell">Direct debit</span><span role="cell"><span class="chip">Paid</span></span><span role="cell" style="text-align:right"><span class="amt">₦54,500 <button class="i" aria-label="Why is this ₦54,500?" data-tip="₦50,000 of your loan (₦150,000 ÷ 3) plus ₦4,500 interest (3% a month on ₦150,000). Taken by direct debit from your account ending 4821."></button></span></span><span role="cell" style="text-align:right"><button class="rc" aria-label="Download receipt for ₦54,500 paid 15 May 2026"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="2" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg>Receipt</button></span></div></sc-if>
+<sc-if value="{{r4}}" hint-placeholder-val="{{ true }}"><div role="row" style="display:grid;grid-template-columns:130px minmax(0,1.6fr) minmax(0,1.3fr) minmax(0,1fr) 72px 150px 128px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #E4ECE6"><span role="cell" style="font-weight:600">15 Apr 2026</span><span role="cell" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag">Digital loan</span><span class="lbl">Mar – Jun 2026</span></span><span role="cell">Payment 1 of 3</span><span role="cell">Direct debit</span><span role="cell"><span class="chip">Paid</span></span><span role="cell" style="text-align:right"><span class="amt">₦54,500 <button class="i" aria-label="Why is this ₦54,500?" data-tip="₦50,000 of your loan (₦150,000 ÷ 3) plus ₦4,500 interest (3% a month on ₦150,000). Taken by direct debit from your account ending 4821."></button></span></span><span role="cell" style="text-align:right"><button class="rc" aria-label="Download receipt for ₦54,500 paid 15 Apr 2026"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="2" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg>Receipt</button></span></div></sc-if>
+<sc-if value="{{r5}}" hint-placeholder-val="{{ true }}"><div role="row" style="display:grid;grid-template-columns:130px minmax(0,1.6fr) minmax(0,1.3fr) minmax(0,1fr) 72px 150px 128px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #E4ECE6"><span role="cell" style="font-weight:600">25 Dec 2025</span><span role="cell" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag">Salary advance</span><span class="lbl">Dec 2025</span></span><span role="cell">Full repayment</span><span role="cell">From salary</span><span role="cell"><span class="chip">Paid</span></span><span role="cell" style="text-align:right"><span class="amt">₦204,000 <button class="i" aria-label="Why is this ₦204,000?" data-tip="Your ₦200,000 salary advance plus a ₦4,000 fee (2% of the advance), taken from your salary on 25 Dec 2025."></button></span></span><span role="cell" style="text-align:right"><button class="rc" aria-label="Download receipt for ₦204,000 paid 25 Dec 2025"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="2" aria-hidden="true"><path d="M12 4v11"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg>Receipt</button></span></div></sc-if>
+</div>
+<sc-if value="{{emptySa}}" hint-placeholder-val="{{ false }}"><div style="padding:24px 0 0;display:flex;flex-direction:column;gap:8px;border-top:1px solid #E4ECE6"><p style="font-weight:600">No payments yet on this salary advance</p><p class="lbl" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">Your <span class="amt" style="color:#111">₦306,000 <button class="i l" aria-label="Why is this ₦306,000?" data-tip="Your salary advance of ₦300,000 plus a ₦6,000 fee (2% of the advance). You repay it all at once from your salary on 25 Dec."></button></span> repayment comes from your salary on 25 Dec. Its receipt will show here.</p></div></sc-if>
+</section>
+<p class="lbl">Receipts download as PDF. Upcoming payments are on <a href="D-Overview.dc.html">Your loans</a>.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'all' }; }
+  renderVals() {
+    const f = this.state.f, on = (k) => f === 'all' || f === k;
+    const counts = { all: 5, dl: 1, sa: 0, pdl: 3, psa: 1 };
+    const n = counts[f];
+    const v = { r1: on('dl'), r2: on('pdl'), r3: on('pdl'), r4: on('pdl'), r5: on('psa'), emptySa: f === 'sa',
+      countText: n === 1 ? '1 payment' : n + ' payments' };
+    ['all', 'dl', 'sa', 'pdl', 'psa'].forEach((k) => { v['p_' + k] = f === k ? 'true' : 'false'; v['f_' + k] = () => this.setState({ f: k }); });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

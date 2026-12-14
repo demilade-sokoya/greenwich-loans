@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Application card states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.h2{font-family:Newsreader,Georgia,serif;font-weight:500!important;letter-spacing:-.01em}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#111;background:#F4F8F0}
+a{color:#144733}a:hover{color:#4A5A51}
+h1,h2,h3,p{margin:0}
+.card{background:#fff;border:1px solid #D5E0D8;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.h2{font-size:24px;line-height:32px;font-weight:600}
+.lbl{font-size:14px;line-height:20px;color:#4A5A51}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.amt{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.i{width:44px;height:44px;margin:-12px -14px -12px -10px;padding:0;border:0;background:none;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.i::before{content:"i";width:14px;height:14px;border:1px solid #7A8A80;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font:600 9px/1 Figtree,sans-serif;color:#7A8A80}.i:hover::before,.i:focus-visible::before{border-color:#144733;color:#144733}
+.btn{min-height:48px;padding:0 24px;border-radius:10px;border:1.5px solid #144733;background:#144733;color:#fff;font:600 16px Figtree,sans-serif;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.btn2{background:#fff;color:#111}
+a.btn:hover{color:#fff}a.btn2:hover{color:#111}
+.chip{font-size:14px;line-height:16px;font-weight:600;padding:4px 8px;border-radius:999px;background:#E4ECE6;color:#144733;white-space:nowrap}
+.lnk{font-size:16px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #E4ECE6;gap:8px}
+.ph{background:#E4ECE6;border-radius:10px;flex:none}
+.i{position:relative}
+.i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 2px);right:-4px;width:240px;box-sizing:border-box;background:#144733;color:#fff;border-radius:10px;padding:12px;font:400 14px/20px Figtree,sans-serif;text-align:left;white-space:normal;z-index:20;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.i:hover::after,.i:focus::after{opacity:1;visibility:visible}
+.i.l::after{right:auto;left:50%;transform:translateX(-50%)}
+
+/* brand colour pass 2026-12-14: green #144733, lime #84CA23 (accents/fills only, never text on white) */
+h1,h2,h3,.h2{color:#144733}
+.pn h1,.pn h2,.pn h3,.band h1,.band h2,.band h3{color:#fff}
+.band p{color:#E6F0E9!important}.band a:not(.btn){color:#fff}
+.band .btn{background:#84CA23!important;border-color:#84CA23!important;color:#144733!important}
+.band .btn:hover{color:#144733}
+</style>
+</helmet>
+<div style="width:375px;min-height:2300px;background:#F4F8F0;padding:24px 16px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h1 style="font-size:32px;line-height:48px;font-weight:700">Application card states</h1>
+<p class="lbl">These replace "Your application" on the in-progress dashboard. Each keeps the same header and amount; only the chip, message and action change.</p>
+</div>
+
+<section class="card" aria-labelledby="v1">
+<div class="row"><h2 id="v1" class="h2">Your application</h2><span class="chip" style="background:#B42318;color:#fff">Action needed</span></div>
+<p class="amt" style="font-size:24px;line-height:32px">₦180,000 <button class="i l" aria-label="Why is this ₦180,000?" data-tip="The amount you asked for in this application. It can change after we review it."></button></p>
+<div style="background:#EDF3EE;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px"><p style="font-weight:600">Upload your latest payslip</p><p class="lbl">We couldn't confirm your salary from your account. Upload a payslip from the last 3 months (PDF or photo).</p></div>
+<a class="btn" href="#">Upload document</a>
+</section>
+
+<section class="card" aria-labelledby="v2">
+<div class="row"><h2 id="v2" class="h2">Your application</h2><span class="chip" style="background:#B42318;color:#fff">Action needed</span></div>
+<p class="lbl">You asked for ₦180,000 over 3 months. We can offer:</p>
+<div style="border:1.5px solid #144733;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div class="row"><span class="lbl">Amount</span><span class="amt">₦120,000 <button class="i" aria-label="Why is this ₦120,000?" data-tip="The most we can lend you now, so your monthly payment stays under a third of your salary."></button></span></div>
+<div class="row"><span class="lbl">Tenor</span><span style="font-weight:600">3 months</span></div>
+<div class="row"><span class="lbl">Monthly payment</span><span class="amt">₦43,600 <button class="i" aria-label="Why is this ₦43,600?" data-tip="₦40,000 of the loan (₦120,000 ÷ 3) plus ₦3,600 interest (3% a month on ₦120,000)."></button></span></div>
+</div>
+<p class="lbl">Why: your monthly repayments can't be more than a third of your salary.</p>
+<a class="btn" href="#">Accept offer</a>
+<a class="lnk" href="#" style="align-self:center">Decline offer</a>
+</section>
+
+<section class="card" aria-labelledby="v3">
+<div class="row"><h2 id="v3" class="h2">Your application</h2><span class="chip">Approved</span></div>
+<p class="lbl">Your offer is ready</p>
+<div style="display:flex;flex-direction:column">
+<div class="li"><span class="lbl">Amount</span><span class="amt">₦180,000 <button class="i" aria-label="Why is this ₦180,000?" data-tip="The full amount you asked for. It is approved and ready once you accept."></button></span></div>
+<div class="li"><span class="lbl">Monthly payment · 3 months</span><span class="amt">₦65,400 <button class="i" aria-label="Why is this ₦65,400?" data-tip="₦60,000 of the loan (₦180,000 ÷ 3) plus ₦5,400 interest (3% a month on ₦180,000)."></button></span></div>
+<div class="li"><span class="lbl">Total to repay</span><span class="amt">₦196,200 <button class="i" aria-label="Why is this ₦196,200?" data-tip="3 payments of ₦65,400: your ₦180,000 loan plus ₦16,200 interest."></button></span></div>
+</div>
+<a class="btn" href="#">Review and accept</a>
+</section>
+
+<section class="card" aria-labelledby="v4">
+<div class="row"><h2 id="v4" class="h2">Your application</h2><span class="chip">Money sent</span></div>
+<p class="amt" style="font-size:24px;line-height:32px">₦180,000 <button class="i l" aria-label="Why is this ₦180,000?" data-tip="The amount paid into your account ending 4821 on 9 Dec."></button></p>
+<p class="lbl">Paid into your account ending 4821 on 9 Dec. This card becomes "Your loan" on your next visit.</p>
+<a class="btn btn2" href="#">See repayment schedule</a>
+</section>
+
+<section class="card" aria-labelledby="v5">
+<div class="row"><h2 id="v5" class="h2">Your application</h2><span class="chip" style="background:#FEF3F2;color:#B42318">Declined</span></div>
+<p style="font-weight:600">We can't offer you a loan right now</p>
+<p class="lbl">Reason: you have an unpaid loan with another lender on your credit report.</p>
+<div style="background:#EDF3EE;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px"><p style="font-weight:600;font-size:14px">What you can do</p><p class="lbl">Clear or settle the other loan, then apply again after 30 days. You can also talk to us about it.</p></div>
+<a class="btn btn2" href="#">Talk to us</a>
+<a class="lnk" href="#" style="align-self:center">Understanding your score</a>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
