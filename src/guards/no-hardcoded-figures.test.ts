@@ -12,6 +12,7 @@ const EXEMPT = [
   /\.test\.tsx?$/,
   /^lib\/format\.ts$/,
   /^lib\/constants\.ts$/,
+  /^shell\/icons\.tsx$/, // SVG path data, not figures
 ];
 
 describe("scanner", () => {
