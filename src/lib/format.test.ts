@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDateTime, formatNaira, formatPercent } from "./format";
+import { formatCountdown, formatDate, formatDateTime, formatNaira, formatPercent } from "./format";
 
 describe("formatNaira", () => {
   it("formats whole naira with no decimals", () => {
@@ -41,5 +41,17 @@ describe("formatPercent", () => {
   });
   it("adds the period", () => {
     expect(formatPercent(3, { per: "month" })).toBe("3% a month");
+  });
+});
+
+describe("formatCountdown", () => {
+  it("shows minutes and zero-padded seconds", () => {
+    expect(formatCountdown(278)).toBe("4:38");
+    expect(formatCountdown(45)).toBe("0:45");
+    expect(formatCountdown(5)).toBe("0:05");
+    expect(formatCountdown(0)).toBe("0:00");
+  });
+  it("never goes below zero", () => {
+    expect(formatCountdown(-3)).toBe("0:00");
   });
 });

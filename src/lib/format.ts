@@ -32,3 +32,8 @@ export function formatDateTime(value: string | Date): string {
 export function formatPercent(n: number, opts: { per?: string } = {}): string {
   return `${n}%${opts.per ? ` a ${opts.per}` : ""}`;
 }
+/** Seconds as m:ss, for countdowns. */
+export const formatCountdown = (seconds: number): string => {
+  const s = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+};

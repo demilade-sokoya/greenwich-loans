@@ -1,6 +1,6 @@
 // Placeholder figures from docs/DECISIONS.md section 12, in kobo. Mock fixtures and tests only.
 import type {
-  Application, ConsentId, ConsentItem, CreditScore, Customer, Loan, LoansResponse, Money, Part, PastLoan, Prequal, Product,
+  NotificationsResponse, Application, ConsentId, ConsentItem, CreditScore, Customer, Loan, LoansResponse, Money, Part, PastLoan, Prequal, Product,
   ProductPrequal, Session, TimelineStep,
 } from "@/api/types";
 
@@ -21,7 +21,7 @@ export const products: Product[] = [
 ];
 
 export const customer: Customer = {
-  firstName: "Tolu", initials: "TA", maskedAccount: "•••• 6789", maskedPhone: "•••• 4821",
+  firstName: "Tolu", fullName: "Tolu Adeyemi", initials: "TA", maskedAccount: "•••• 6789", maskedPhone: "•••• 4821",
   dob: "1990-04-12", maskedBvn: "•••••••8841", ninOnFile: true, employer: "Example Employer Ltd", salaryAccount: "•••• 6789",
 };
 
@@ -122,3 +122,12 @@ export const timeline = (nowIndex: number): TimelineStep[] =>
 export const application = (a: Partial<Application> & Pick<Application, "status">): Application => ({
   id: "app-1", product: "digital", requestedAmount: money(15000000, "The amount you asked for."), timeline: [], missing: [], ...a,
 });
+
+export const notifications: NotificationsResponse = {
+  unreadCount: 2,
+  notifications: [
+    { id: "n1", title: "Payment due 25 Dec", body: "Your payment will be taken from your salary on 25 Dec 2026.", at: "2026-12-14T07:00:00Z", read: false },
+    { id: "n2", title: "New log-in", body: "You logged in on Chrome in Lagos.", at: "2026-12-14T06:58:00Z", read: false },
+    { id: "n3", title: "Digital loan repaid", body: "You repaid your digital loan in full.", at: "2026-06-15T09:00:00Z", read: true },
+  ],
+};

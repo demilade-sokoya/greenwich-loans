@@ -2,7 +2,10 @@ import { setupWorker } from "msw/browser";
 import { createHandlers } from "./handlers";
 import { pickScenario } from "./pick-scenario";
 
-export async function startMocking() {
-  const worker = setupWorker(...createHandlers(pickScenario()));
-  await worker.start({ onUnhandledRequest: "bypass", quiet: true });
+let started: Promise<unknown> | undefined;
+
+/** Starts the worker once. React Strict Mode runs effects twice in dev, and two workers would each keep their own try counts. */
+export function startMocking(): Promise<unknown> {
+  started ??= setupWorker(...createHandlers(pickScenario())).start({ onUnhandledRequest: "bypass", quiet: true });
+  return started;
 }
