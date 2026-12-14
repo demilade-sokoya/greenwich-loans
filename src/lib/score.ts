@@ -1,9 +1,11 @@
 import type { ScoreBand } from "@/api/types";
 
 /** SVG geometry for the semicircle gauge (viewBox units, not CSS pixels). */
-export const GAUGE = { cx: 120, cy: 120, r: 100, width: 240, height: 140 } as const;
-/** Space between segments, as a fraction of the whole arc. */
-export const SEGMENT_GAP = 0.02;
+export const GAUGE = { cx: 120, cy: 120, r: 100, width: 240, height: 140, stroke: 14 } as const;
+/** Clear space left between two segments after their round end caps (each reaches half the stroke into the gap). */
+export const VISIBLE_GAP = 6;
+/** Space between segments as a fraction of the whole arc: the caps plus the clear space. */
+export const SEGMENT_GAP = (GAUGE.stroke + VISIBLE_GAP) / (Math.PI * GAUGE.r);
 
 const ascending = (bands: ScoreBand[]) => [...bands].sort((a, b) => a.min - b.min);
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));

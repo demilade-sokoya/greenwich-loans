@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { creditScore } from "@/mocks/fixtures/base";
-import { arcPath, bandFor, GAUGE, markerFraction, pointOnArc, segmentArcs, segmentFills } from "./score";
+import { arcPath, bandFor, GAUGE, VISIBLE_GAP, markerFraction, pointOnArc, segmentArcs, segmentFills } from "./score";
 
 const { bands } = creditScore;
 
@@ -55,6 +55,14 @@ describe("arc geometry", () => {
     arcs.forEach((a, i) => {
       expect(a.end).toBeGreaterThan(a.start);
       if (i) expect(a.start).toBeGreaterThan(arcs[i - 1].end);
+    });
+  });
+
+  it("leaves a visible gap between segments after the round end caps take half the stroke each", () => {
+    const arcs = segmentArcs(bands);
+    arcs.slice(1).forEach((a, i) => {
+      const gapLength = (a.start - arcs[i].end) * Math.PI * GAUGE.r;
+      expect(gapLength - GAUGE.stroke).toBeGreaterThanOrEqual(VISIBLE_GAP);
     });
   });
 

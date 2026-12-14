@@ -22,8 +22,8 @@
 .score__gauge svg { width: 100%; height: auto; overflow: visible; }
 .score__number { align-self: end; justify-self: center; margin-bottom: var(--space-5) !important; font: var(--font-weight-heading) var(--text-hero) / 1 var(--font-heading); font-variant-numeric: tabular-nums; color: var(--color-text); }
 
-.gauge__track { fill: none; stroke: var(--band-unfilled); stroke-width: 14; stroke-linecap: round; }
-.gauge__fill { fill: none; stroke: var(--b-fill); stroke-width: 14; stroke-linecap: round; }
+.gauge__track { fill: none; stroke: var(--band-unfilled); stroke-linecap: round; }
+.gauge__fill { fill: none; stroke: var(--b-fill); stroke-linecap: round; }
 .gauge__marker { fill: var(--color-surface); stroke: var(--b-fill); stroke-width: 4; }
 .gauge__end { fill: var(--color-text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 

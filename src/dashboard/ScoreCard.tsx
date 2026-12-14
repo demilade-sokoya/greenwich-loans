@@ -28,10 +28,10 @@ function Gauge({ data, value }: { data: CreditScore; value: number }) {
   return (
     <div className="score__gauge">
       <svg viewBox={`0 0 ${GAUGE.width} ${GAUGE.height}`} role="img" aria-label={s.gauge(data.score, data.max, final.label)}>
-        {arcs.map((a, i) => <path key={`t${data.bands[i].id}`} className="gauge__track" d={arcPath(a.start, a.end)} />)}
+        {arcs.map((a, i) => <path key={`t${data.bands[i].id}`} className="gauge__track" strokeWidth={GAUGE.stroke} d={arcPath(a.start, a.end)} />)}
         {arcs.map((a, i) => (
           <path
-            key={`f${data.bands[i].id}`} className="gauge__fill" d={arcPath(a.start, a.end)} pathLength={1}
+            key={`f${data.bands[i].id}`} className="gauge__fill" strokeWidth={GAUGE.stroke} d={arcPath(a.start, a.end)} pathLength={1}
             strokeDasharray={`${Number(fills[i].toFixed(3))} 1`} strokeOpacity={fills[i] > 0 ? 1 : 0} style={bandStyle(data.bands[i].id)}
           />
         ))}
