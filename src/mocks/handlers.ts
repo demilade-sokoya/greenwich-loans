@@ -76,6 +76,7 @@ export function createHandlers(id: ScenarioId): RequestHandler[] {
       const loan = fx.loans.loans.find((l) => l.id === params.id);
       return loan ? HttpResponse.json({ ...loan, documents: [] }) : err(404, "not_found");
     }),
+    http.get(at("/notifications"), () => HttpResponse.json(fx.notifications)),
     http.get(at("/applications/current"), () => (fx.application ? HttpResponse.json(fx.application) : err(404, "no_application"))),
   ];
 }

@@ -98,6 +98,8 @@ export interface KeepAlive {
 
 export interface Customer {
   firstName: string;
+  /** PROPOSED: shown on the Profile page. */
+  fullName: string;
   initials: string;
   maskedAccount: string;
   maskedPhone: string;
