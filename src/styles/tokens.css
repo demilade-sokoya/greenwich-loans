@@ -1,0 +1,113 @@
+/*
+ * Greenwich retail loans: design tokens
+ * Source: project decisions of 2026-12-14 (colour pass + slop audit fixes).
+ * Components read these variables only. No raw hex values in components.
+ *
+ * Contrast notes are measured on white (#FFFFFF) unless stated.
+ */
+
+:root {
+  /* ---------- Brand ---------- */
+  --color-brand: #144733;          /* dark green: primary buttons, headings, links, tooltips, active nav. 10.6:1 */
+  --color-brand-hover: #0F3727;    /* derived: slightly darker for hover/pressed */
+  --color-accent: #84CA23;         /* lime: FILL/ACCENT ONLY. 2.0:1 on white, never text or thin lines on white */
+  /* Lime is allowed for: Active chip fill (with brand text, 5.3:1), avatar, gauge marker,
+     CTA buttons on dark green, checkmarks + "Now" on dark panels, rings, illustrations. */
+
+  /* ---------- Neutrals (green-tinted) ---------- */
+  --color-ink: #111111;            /* body text, and typed text in inputs (always explicit) */
+  --color-text-secondary: #2B3A32;
+  --color-text-muted: #4A5A51;     /* labels, meta */
+  --color-text-hint: #5C6B62;      /* hints only (14px) */
+  --color-page: #F4F8F0;           /* page background */
+  --color-surface: #FFFFFF;        /* cards, panels, dialogs */
+  --color-panel-soft: #EDF3EE;     /* soft panels, empty states, greyed options */
+  --color-tint: #EEF6E2;           /* lime tint: icon tiles, notice boxes, illustration discs */
+  --color-line: #D5E0D8;           /* card borders, unfilled gauge segments */
+  --color-divider: #E4ECE6;        /* row dividers */
+  --color-control-border: #7A8A80; /* inputs, pending states. 3.6:1 (non-text 3:1 OK) */
+
+  /* ---------- On dark green ---------- */
+  --color-on-brand: #FFFFFF;
+  --color-on-brand-text: #E6F0E9;
+  --color-on-brand-muted: #C9DDD0;
+  --color-on-brand-divider: #2F6B4C;
+
+  /* ---------- Status ---------- */
+  --color-error: #B42318;          /* wrong code, input errors, overdue, Declined / Not approved / Action needed chips */
+  --color-error-tint: #FEF3F2;
+  --color-focus: #144733;
+
+  /* ---------- Credit score bands (300-850) ----------
+     fill = gauge segment + dot (decorative, may be < 3:1)
+     tint = row / chip background
+     text = label text on tint (5.6-6.6:1)
+     The number and the band label carry the meaning, never colour alone. */
+  --band-poor-fill: #E5484D;      --band-poor-tint: #FDECEC;      --band-poor-text: #A32025;      /* 300-579 */
+  --band-fair-fill: #F08A3C;      --band-fair-tint: #FEF1E6;      --band-fair-text: #9A4A0B;      /* 580-669 */
+  --band-good-fill: #F2C94C;      --band-good-tint: #FEF8E1;      --band-good-text: #7A5B00;      /* 670-739 */
+  --band-verygood-fill: #3B8FD9;  --band-verygood-tint: #EAF3FC;  --band-verygood-text: #175C9E;  /* 740-799 */
+  --band-excellent-fill: #2BB59A; --band-excellent-tint: #E6F7F3; --band-excellent-text: #0E6B58; /* 800-850 */
+  --band-unfilled: #D5E0D8;
+
+  /* ---------- Logo / ring files (use AS SUPPLIED, never recolour) ----------
+     The supplied SVGs carry their own older greens (#295D3C / #87BC24, ring stroke #84C44C).
+     Logo goes on light surfaces only. Do not use these values for UI. */
+
+  /* ---------- Type ---------- */
+  --font-body: var(--font-figtree), "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-heading: var(--font-newsreader), "Newsreader", Georgia, serif;  /* weight 500 only */
+  --font-weight-heading: 500;
+
+  --text-hint: 0.875rem;       /* 14px: hints and labels ONLY */
+  --text-body: 1rem;           /* 16px: anything the customer must read to proceed */
+  --text-title: 1.25rem;       /* 20px: card / panel titles */
+  --text-headline: 1.5rem;     /* 24px: headline, phone page title */
+  --text-page-title: 2rem;     /* 32px: desktop page title */
+  --text-hero: 2.25rem;        /* 36px: hero and key figures (Newsreader) */
+  --line-height-body: 1.5;
+  --line-height-heading: 1.2;
+  --measure: 70ch;             /* max line length for long-form text */
+  /* Numerals are tabular everywhere: font-variant-numeric: tabular-nums */
+
+  /* ---------- Radii ---------- */
+  --radius-chip: 8px;
+  --radius-control: 10px;      /* buttons, inputs, notices */
+  --radius-card: 14px;         /* cards, panels, dialogs */
+  --radius-pill: 999px;        /* pills, progress bars */
+  --radius-round: 50%;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* ---------- Targets ---------- */
+  --target-min: 44px;          /* every interactive element; small icons get an invisible 44px hit area */
+
+  /* ---------- Elevation ---------- */
+  /* Borders first. No gradients, glows, blur-glass or coloured shadows. */
+  --shadow-card: 0 1px 2px rgba(17, 40, 30, 0.04), 0 1px 3px rgba(17, 40, 30, 0.06);
+
+  /* ---------- Layout (mobile first) ---------- */
+  --content-narrow: 32rem;     /* forms and flows */
+  --content-wide: 75rem;       /* dashboard and homepage on desktop (1200px) */
+  --gutter: 16px;
+}
+
+/* Breakpoints (mobile first; use min-width only):
+   600px  -> tablet: wider cards, dialogs centred instead of bottom sheet
+   960px  -> desktop: top nav replaces bottom nav, two-column dashboard, side summary on offer
+   1280px -> large desktop: max content width
+   CSS custom properties can't be used inside @media, so mirror these in your Tailwind/config. */
+
+/* Body defaults */
+html { background: var(--color-page); color: var(--color-ink); font-family: var(--font-body); font-size: 100%; line-height: var(--line-height-body); }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-heading); line-height: var(--line-height-heading); color: var(--color-brand); }
+input, select, textarea { color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

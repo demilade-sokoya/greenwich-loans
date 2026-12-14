@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loan detail · mobile · salary advance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500&amp;display=swap" rel="stylesheet">
+<style>
+h1,h2,h3,.h2{font-family:Newsreader,Georgia,serif;font-weight:500!important;letter-spacing:-.01em}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:#111;background:#F4F8F0}
+a{color:#144733}a:hover{color:#4A5A51}
+h1,h2,h3,p{margin:0}
+.card{background:#fff;border:1px solid #D5E0D8;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.h2{font-size:24px;line-height:32px;font-weight:600}
+.lbl{font-size:14px;line-height:20px;color:#4A5A51}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.amt{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.i{width:44px;height:44px;margin:-12px -14px -12px -10px;padding:0;border:0;background:none;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.i::before{content:"i";width:14px;height:14px;border:1px solid #7A8A80;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font:600 9px/1 Figtree,sans-serif;color:#7A8A80}.i:hover::before,.i:focus-visible::before{border-color:#144733;color:#144733}
+.btn{min-height:48px;padding:0 24px;border-radius:10px;border:1.5px solid #144733;background:#144733;color:#fff;font:600 16px Figtree,sans-serif;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.btn2{background:#fff;color:#111}
+a.btn:hover{color:#fff}a.btn2:hover{color:#111}
+.chip{font-size:14px;line-height:16px;font-weight:600;padding:4px 8px;border-radius:999px;background:#E4ECE6;color:#144733;white-space:nowrap}
+.lnk{font-size:16px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #E4ECE6;gap:8px}
+.ph{background:#E4ECE6;border-radius:10px;flex:none}
+.i{position:relative}
+.i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 2px);right:-4px;width:240px;box-sizing:border-box;background:#144733;color:#fff;border-radius:10px;padding:12px;font:400 14px/20px Figtree,sans-serif;text-align:left;white-space:normal;z-index:20;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.i:hover::after,.i:focus::after{opacity:1;visibility:visible}
+.i.l::after{right:auto;left:50%;transform:translateX(-50%)}
+.banner{background:#FEF3F2;border:2px solid #B42318;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tile{background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.tag{font-size:14px;line-height:16px;font-weight:600;padding:2px 6px;border-radius:999px;border:1px solid #7A8A80;color:#2B3A32;white-space:nowrap}
+.cardlink{text-decoration:none;color:#111}
+.out{background:#fff;border:1px solid #7A8A80}
+
+/* brand colour pass 2026-12-14: green #144733, lime #84CA23 (accents/fills only, never text on white) */
+h1,h2,h3,.h2{color:#144733}
+.pn h1,.pn h2,.pn h3,.band h1,.band h2,.band h3{color:#fff}
+.band p{color:#E6F0E9!important}.band a:not(.btn){color:#fff}
+.band .btn{background:#84CA23!important;border-color:#84CA23!important;color:#144733!important}
+.band .btn:hover{color:#144733}
+</style>
+</helmet>
+<div style="width:375px;min-height:2250px;background:#F4F8F0;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:#fff;border-bottom:1px solid #D5E0D8">
+<div style="display:flex;align-items:center;flex:none;text-decoration:none;min-height:44px"><img src="/_blob/a2e57da192be4b2e1856d4d1da32284d" alt="Greenwich Bank" style="height:32px;width:auto;display:block"></div>
+<div style="display:flex;gap:4px">
+<button class="btn2" aria-label="Notifications" style="width:44px;height:44px;border:0;background:none;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#144733" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></button>
+</div>
+</header>
+<main style="padding:24px 16px 32px;display:flex;flex-direction:column;gap:24px;flex:1">
+<a class="lnk" href="Main.dc.html" style="font-size:16px;margin-bottom:-16px">← All loans</a>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:8px;align-items:center"><h1 style="font-size:32px;line-height:48px;font-weight:700">Salary advance</h1><span class="chip" style="background: #84CA23; color: #144733">Active</span></div><p class="lbl">Ref GSA-[000000] · 28 Nov – 25 Dec 2026</p></div>
+<section aria-labelledby="s-h" style="background:#E4ECE6;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2 id="s-h" class="lbl" style="color:#2B3A32;font-weight:600">Left to repay</h2>
+<p class="amt" style="font-size:36px;line-height:48px;font-weight:700">₦306,000 <button class="i l" aria-label="Why is this ₦306,000?" data-tip="Your salary advance of ₦300,000 plus a ₦6,000 fee (2% of the advance). You repay it all at once from your salary on 25 Dec."></button></p>
+<p class="lbl" style="color:#2B3A32">Repaid in one go from your salary</p>
+<div class="tile"><p class="lbl">Repayment date</p><p style="font-size:20px;line-height:28px;font-weight:600">25 Dec 2026</p><p class="lbl">In 15 days · when your salary lands in ••••4821</p></div>
+</section>
+<div style="display:flex;flex-direction:column;gap:8px">
+<button class="btn" onClick="{{openSheet}}">Repay early</button>
+<a class="btn btn2" href="#">Download statement</a>
+<a class="lnk" href="#" style="align-self:center">Get help with this loan</a>
+</div>
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<section class="card" aria-labelledby="re-h" style="border:2px solid #144733">
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:12px"><h2 id="re-h" class="h2">Payment sent</h2><p style="font-size:16px;line-height:24px">Your salary advance is closed. Nothing will be taken from your salary on 25 Dec.</p><button class="btn btn2" onClick="{{closeSheet}}">Done</button></div></sc-if>
+<sc-if value="{{quote}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:16px">
+<div class="row"><h2 class="h2">Repay early</h2><button aria-label="Close" onClick="{{closeSheet}}" style="width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer">×</button></div>
+<p class="lbl">Pay this today to close your advance.</p>
+<p class="amt" style="font-size:32px;line-height:40px;font-weight:700">₦306,000 <button class="i l" aria-label="Why is this ₦306,000?" data-tip="The ₦300,000 advance plus the ₦6,000 fee. The fee is flat, so repaying early does not change it (placeholder rule)."></button></p>
+<p class="lbl">Repaying early frees up your salary advance limit straight away. Pay from Savings ••••4821.</p>
+<button class="btn" onClick="{{confirm}}">Confirm and pay ₦306,000</button>
+<button class="btn btn2" onClick="{{closeSheet}}">Cancel</button>
+</div></sc-if>
+</section>
+</sc-if>
+<section class="card" aria-labelledby="sch-h">
+<h2 id="sch-h" class="h2">Repayment schedule</h2>
+<div class="li"><div><p style="font-weight:600">25 Dec 2026</p><p class="lbl">Full repayment · in 15 days</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="amt">₦306,000 <button class="i" aria-label="Why is this ₦306,000?" data-tip="Your salary advance of ₦300,000 plus a ₦6,000 fee (2% of the advance). You repay it all at once from your salary on 25 Dec."></button></span><span class="chip out">Due next</span></div></div>
+<p class="lbl">If your salary is late or short, we try again daily for [X] days before it counts as overdue.</p>
+</section>
+<section class="card" aria-labelledby="det-h">
+<h2 id="det-h" class="h2">Loan details</h2>
+<div style="display:flex;flex-direction:column"><div class="li"><span class="lbl">Loan type</span><span style="font-weight:600;text-align:right">Salary advance</span></div>
+<div class="li"><span class="lbl">Amount advanced</span><span class="amt">₦300,000 <button class="i" aria-label="Why is this ₦300,000?" data-tip="The advance paid into your Greenwich account on 28 Nov 2026, against your December salary."></button></span></div>
+<div class="li"><span class="lbl">Fee</span><span class="amt">₦6,000 (2%) <button class="i" aria-label="Why is this ₦6,000 (2%)?" data-tip="A one-off fee of 2% on ₦300,000. It is the same whether you repay early or on salary day."></button></span></div>
+<div class="li"><span class="lbl">Total to repay</span><span class="amt">₦306,000 <button class="i" aria-label="Why is this ₦306,000?" data-tip="Your salary advance of ₦300,000 plus a ₦6,000 fee (2% of the advance). You repay it all at once from your salary on 25 Dec."></button></span></div>
+<div class="li"><span class="lbl">Tenor</span><span style="font-weight:600;text-align:right">27 days (to next salary day)</span></div>
+<div class="li"><span class="lbl">Start date</span><span style="font-weight:600;text-align:right">28 Nov 2026</span></div>
+<div class="li"><span class="lbl">Repayment date</span><span style="font-weight:600;text-align:right">25 Dec 2026</span></div>
+<div class="li"><span class="lbl">Repayment account</span><span style="font-weight:600;text-align:right">Salary account ••••4821</span></div>
+<div class="li"><span class="lbl">How you repay</span><span style="font-weight:600;text-align:right">Taken when your salary lands</span></div>
+<div class="li"><span class="lbl">Loan reference</span><span style="font-weight:600;text-align:right">GSA-[000000]</span></div></div>
+</section>
+<section class="card" aria-labelledby="doc-h">
+<h2 id="doc-h" class="h2">Documents</h2>
+<div style="display:flex;flex-direction:column">
+<div class="li"><div><p style="font-weight:600">Loan agreement</p><p class="lbl">PDF · signed 28 Nov 2026</p></div><a class="lnk" href="#" style="font-size:16px">Download</a></div>
+<div class="li"><div><p style="font-weight:600">Statement</p><p class="lbl">PDF · up to today</p></div><a class="lnk" href="#" style="font-size:16px">Download</a></div>
+</div>
+</section>
+</main>
+<nav aria-label="Main" style="position:sticky;bottom:0;background:#fff;border-top:1px solid #D5E0D8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 0 8px">
+<a href="#" style="min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;text-decoration:none;color:#4A5A51"><span class="ph" style="width:22px;height:22px;border-radius:8px"></span>Home</a>
+<a href="Main.dc.html" aria-current="page" style="min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;text-decoration:none;font-weight:600"><span class="ph" style="width:22px;height:22px;border-radius:8px;background:#144733"></span>Loans</a>
+<a href="#" style="min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;text-decoration:none;color:#4A5A51"><span class="ph" style="width:22px;height:22px;border-radius:8px"></span>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":2250}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sheet: false, done: false }; }
+  renderVals() {
+    return {
+      sheet: this.state.sheet, done: this.state.done, quote: this.state.sheet && !this.state.done,
+      openSheet: () => this.setState({ sheet: true, done: false }),
+      closeSheet: () => this.setState({ sheet: false }),
+      confirm: () => this.setState({ done: true })
+    };
+  }
+}
+</script>
+</body>
+</html>
