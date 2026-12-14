@@ -26,6 +26,12 @@ export const setOnSessionExpired = (fn: () => void) => {
   onSessionExpired = fn;
 };
 
+let gate: Promise<unknown> | null = null;
+/** Requests wait for this promise first. Dev mocks use it to hold requests until the MSW worker is running. */
+export const setRequestGate = (p: Promise<unknown> | null) => {
+  gate = p;
+};
+
 const baseUrl = () => process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api";
 const resolve = (path: string) => {
   const url = `${baseUrl()}${path}`;
@@ -45,6 +51,7 @@ export async function apiClient<T>(path: string, init: RequestOptions = {}): Pro
   if (session) headers.set("Authorization", `Bearer ${session}`);
   if (init.body !== undefined) headers.set("Content-Type", "application/json");
 
+  await gate;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), init.timeoutMs ?? REQUEST_TIMEOUT_MS);
   let res: Response;
