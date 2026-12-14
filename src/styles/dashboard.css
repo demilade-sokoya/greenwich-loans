@@ -39,11 +39,6 @@
 .skeleton--short { width: 35%; }
 .card--loading { min-height: 14rem; }
 
-/* Credit score slot (slice 5 builds the real card): the only blur on the page, for privacy. */
-.score-slot { position: relative; display: grid; place-items: center; min-height: 16rem; }
-.score-slot__art { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--space-3); filter: blur(8px); }
-.score-slot__arc { height: 7rem; border: 14px solid var(--color-border); border-bottom: 0; border-radius: 7rem 7rem 0 0; }
-.score-slot__note { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); font-weight: 600; }
 
 @media (min-width: 600px) {
   .card.loan { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); }

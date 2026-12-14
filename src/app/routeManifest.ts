@@ -38,7 +38,7 @@ export const routes: RouteEntry[] = [
   r("P13", "Error page", "/error", "public"),
   // Signed in: dashboard and loans
   r("D1", "Home", "/home", "app", true),
-  r("D3", "Understanding your score", "/score", "app"),
+  r("D3", "Understanding your score", "/score", "app", true),
   r("D4", "Loans overview", "/loans", "app"),
   r("D6", "Payment history", "/loans/history", "app"),
   r("D5", "Loan detail", "/loans/[id]", "app"),
