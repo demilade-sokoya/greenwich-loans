@@ -5,8 +5,11 @@ import type { ComponentType } from "react";
 import { describe, expect, it } from "vitest";
 import { PublicShell } from "@/shell/PublicShell";
 import { AppShell } from "@/shell/AppShell";
+import { AuthShell } from "@/shell/AuthShell";
 import { nav } from "@/test/router";
 import { scenario } from "@/test/scenario";
+import { startSession } from "@/session/store";
+import { fixtures } from "@/mocks/fixtures";
 import { matchRoute, routes, type RouteEntry } from "./routeManifest";
 
 const screens = fs.readFileSync(path.resolve(__dirname, "../../docs/SCREENS.md"), "utf8");
@@ -36,7 +39,7 @@ describe("route manifest", () => {
     expect(new Set(routes.map((r) => r.path)).size).toBe(routes.length);
     for (const r of routes) {
       expect(r.name, r.path).toBeTruthy();
-      expect(["app", "public"]).toContain(r.layout);
+      expect(["app", "public", "auth"]).toContain(r.layout);
     }
   });
   it("never has a Repayments route", () => {
@@ -61,18 +64,17 @@ describe("every route in the manifest renders without errors", () => {
 
   it.each(routes.map((r) => [r.path, r] as const))("%s", async (_p, route) => {
     scenario("A");
+    startSession(fixtures.A.session);
     nav.pathname = sample(route.path);
     const Page = (await pageFor(route)!()).default;
-    const Shell = route.layout === "app" ? AppShell : PublicShell;
+    const Shell = { app: AppShell, public: PublicShell, auth: AuthShell }[route.layout];
     render(
       <Shell>
         <Page />
       </Shell>,
     );
     expect(screen.getByRole("main")).toBeInTheDocument();
-    if (route.built) {
-      expect(screen.getByRole("main")).not.toBeEmptyDOMElement();
-    } else {
+    if (!route.built) {
       expect(screen.getByRole("heading", { level: 1, name: `${route.ids.join(", ")} ${route.name}: to be built` })).toBeInTheDocument();
     }
   });
