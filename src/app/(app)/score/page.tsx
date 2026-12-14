@@ -45,6 +45,7 @@ export default function ScorePage() {
       <Card title={c.sourceTitle}>
         {data && <p>{c.source(formatDate(data.updatedAt))}</p>}
         <p className="muted">{c.wrong}</p>
+        <Link href="/help/complaint" className="lnk">{c.tellUs}</Link>
       </Card>
     </div>
   );

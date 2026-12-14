@@ -220,6 +220,7 @@ export const content = {
     sourceTitle: "Where it comes from",
     source: (date: string) => `Licensed credit bureaus build your score from what lenders report about you. Updated ${date}.`,
     wrong: "If something on your credit report looks wrong, you can ask the bureau to correct it.",
+    tellUs: "Tell us about it",
   },
   profile: { meta: (account: string, phone: string) => `Account ${account} · Phone ${phone}` },
 };

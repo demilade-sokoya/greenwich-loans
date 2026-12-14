@@ -15,6 +15,8 @@ import { LockIcon } from "@/shell/icons";
 import { BandList, bandStyle } from "./BandList";
 
 const s = content.dashboard.score;
+// Decorative shapes only, so the blurred card is as tall as the revealed one. No data.
+const PLACEHOLDER_BANDS = ["excellent", "verygood", "good", "fair", "poor"] as const;
 const easeOut = (k: number) => 1 - (1 - k) ** 3;
 
 function Gauge({ data, value }: { data: CreditScore; value: number }) {
@@ -126,9 +128,9 @@ export function ScoreCard() {
           <div className="score__hidden">
             <div className="score__art" aria-hidden="true">
               <span className="score__arc" />
-              <span className="skeleton" />
-              <span className="skeleton skeleton--short" />
-              <span className="skeleton" />
+              <span className="score__blob score__blob--number" />
+              <span className="score__blob score__blob--chip" />
+              {PLACEHOLDER_BANDS.map((id) => <span key={id} className="score__blob score__blob--row" style={bandStyle(id)} />)}
             </div>
             <div className="score__cover">
               <LockIcon />

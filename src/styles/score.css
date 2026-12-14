@@ -4,10 +4,14 @@
 
 .score .card__header + * { margin-top: 0; }
 .score__box { position: relative; }
-.score__hidden { position: relative; display: grid; place-items: center; min-height: 18rem; }
-.score__art { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--space-3); filter: blur(8px); }
-.score__arc { height: 7rem; border: 14px solid var(--band-unfilled); border-bottom: 0; border-radius: 7rem 7rem 0 0; }
-.score__cover { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-4); text-align: center; border-radius: var(--radius-card); background: var(--color-surface); }
+.score__hidden { position: relative; }
+.score__art { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); filter: blur(8px); }
+.score__arc { width: 100%; max-width: 15rem; height: 7.5rem; border: 14px solid var(--band-unfilled); border-bottom: 0; border-radius: 15rem 15rem 0 0; }
+.score__blob { display: block; border-radius: var(--radius-control); background: var(--color-divider); }
+.score__blob--number { width: 5rem; height: 2.25rem; margin-top: calc(-1 * var(--space-6)); }
+.score__blob--chip { width: 4rem; height: 1.75rem; border-radius: var(--radius-pill); }
+.score__blob--row { width: 100%; height: var(--target-min); background: var(--b-tint); }
+.score__cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4); text-align: center; }
 .score__cover p { margin: 0; }
 .score__show { min-height: var(--target-min); min-width: var(--target-min); }
 
@@ -27,7 +31,7 @@
 
 /* Band list: tinted rows with a dot. No side bars. */
 .bands { display: flex; flex-direction: column; gap: 6px; width: 100%; margin: var(--space-3) 0 0; padding: 0; list-style: none; }
-.band { display: flex; align-items: center; gap: var(--space-3); min-height: var(--target-min); padding: 10px var(--space-3); border-radius: var(--radius-control); background: var(--b-tint); color: var(--b-text); }
+.band { box-sizing: border-box; display: flex; align-items: center; gap: var(--space-3); min-height: var(--target-min); padding: 10px var(--space-3); border-radius: var(--radius-control); background: var(--b-tint); color: var(--b-text); }
 .band__dot { flex: none; width: 10px; height: 10px; border-radius: var(--radius-round); background: var(--b-fill); }
 .band__range { min-width: 84px; color: var(--color-text); font-variant-numeric: tabular-nums; }
 .band__label { flex: 1; font-weight: 600; }
@@ -36,5 +40,8 @@
 /* D3: a reading page, text capped at 70ch. */
 .read { display: flex; flex-direction: column; gap: var(--space-4); max-width: 70ch; }
 .read h1, .read p { margin: 0; }
-.read__back { gap: var(--space-1); }
+.read h1 { font-size: var(--text-headline); }
+@media (min-width: 960px) { .read h1 { font-size: var(--text-page-title); } }
+.read__back { gap: var(--space-1); text-decoration: none; }
+.read .bands { margin-top: 0; }
 .read__list { display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-5); }
