@@ -8,7 +8,7 @@ const minutesFromNow = (m: number) => new Date(Date.now() + m * 60_000).toISOStr
 /**
  * Handlers for one scenario, following docs/API_CONTRACT.md (PROPOSED).
  * Each call makes fresh state (consents given, OTP tries), so scenarios don't leak into each other.
- * Not yet mocked: payments, payoff, statements, applications beyond /current, offers, status, decision,
+ * Not yet mocked: payoff, statements, applications beyond /current, offers, status, decision,
  * disbursements, notifications, settings, complaints, branches, geocode, faqs. They arrive with their slices.
  */
 export function createHandlers(id: ScenarioId): RequestHandler[] {
@@ -72,6 +72,7 @@ export function createHandlers(id: ScenarioId): RequestHandler[] {
 
     http.get(at("/loans"), () => HttpResponse.json(fx.loans)),
     http.get(at("/loans/history"), () => HttpResponse.json(fx.history)),
+    http.get(at("/payments"), () => HttpResponse.json(fx.payments ?? [])),
     http.get(at("/loans/:id"), ({ params }) => {
       const loan = fx.loans.loans.find((l) => l.id === params.id);
       return loan ? HttpResponse.json({ ...loan, documents: [] }) : err(404, "not_found");

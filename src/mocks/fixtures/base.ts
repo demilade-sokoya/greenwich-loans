@@ -67,7 +67,7 @@ export const HAVE_DIGITAL = "You already have a digital loan.";
 export const IN_PROGRESS = "Application in progress";
 
 export const salaryAdvance = (): Loan => ({
-  id: "loan-salary", reference: "SA-0001", product: "salary", status: "active",
+  id: "loan-salary", reference: "SA-0001", product: "salary", productName: "Salary advance", status: "active",
   amount: money(30000000, "The salary advance you took on 28 Nov 2026."),
   startedOn: "2026-11-28", endsOn: "2026-12-25",
   leftToRepay: fromParts(30600000, { label: "Advance", amount: 30000000 }, { label: "Fee (2%)", amount: 600000 }),
@@ -82,7 +82,7 @@ export const salaryAdvance = (): Loan => ({
 
 const monthly = () => fromParts(6540000, { label: "Loan share", amount: 6000000 }, { label: "Interest (3% a month)", amount: 540000 });
 export const digitalLoan = (topUp?: Loan["topUp"]): Loan => ({
-  id: "loan-digital", reference: "DL-0001", product: "digital", status: "active",
+  id: "loan-digital", reference: "DL-0001", product: "digital", productName: "Digital loan", status: "active",
   amount: money(18000000, "The digital loan you took on 15 Oct 2026."),
   startedOn: "2026-10-15", endsOn: "2027-01-15",
   leftToRepay: fromParts(13080000, { label: "Payment on 15 Dec 2026", amount: 6540000 }, { label: "Payment on 15 Jan 2027", amount: 6540000 }),
@@ -111,8 +111,8 @@ export const loansResponse = (loans: Loan[]): LoansResponse => ({
 });
 
 export const history: PastLoan[] = [
-  { id: "past-1", product: "digital", period: "Mar – Jun 2026", amount: money(15000000, "You borrowed ₦150,000 in March 2026."), repaid: money(16350000, "You repaid it in full in June 2026.") },
-  { id: "past-2", product: "salary", period: "Dec 2025", amount: money(20000000, "You took a ₦200,000 salary advance in December 2025."), repaid: money(20400000, "Repaid in full from your salary on 25 Dec 2025.") },
+  { id: "past-1", product: "digital", productName: "Digital loan", repaidOn: "2026-06-15", period: "Mar – Jun 2026", amount: money(15000000, "You borrowed ₦150,000 in March 2026."), repaid: money(16350000, "You repaid it in full in June 2026.") },
+  { id: "past-2", product: "salary", productName: "Salary advance", repaidOn: "2025-12-25", period: "Dec 2025", amount: money(20000000, "You took a ₦200,000 salary advance in December 2025."), repaid: money(20400000, "Repaid in full from your salary on 25 Dec 2025.") },
 ];
 
 const STEPS = ["Offer accepted", "Checking your credit record", "Verifying your salary and account", "Final decision", "Sending your money"];

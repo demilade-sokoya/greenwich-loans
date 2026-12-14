@@ -7,6 +7,7 @@ import "@/styles/tokens.css";
 import "@/styles/components.css";
 import "@/styles/shell.css";
 import "@/styles/auth.css";
+import "@/styles/dashboard.css";
 
 const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-figtree", display: "swap" });
 const newsreader = Newsreader({ subsets: ["latin"], weight: "500", variable: "--font-newsreader", display: "swap" });

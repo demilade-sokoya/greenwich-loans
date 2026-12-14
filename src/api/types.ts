@@ -171,6 +171,8 @@ export interface Loan {
   id: string;
   reference: string;
   product: ProductId;
+  /** PROPOSED: display name of the product ("Salary advance"), so the dashboard needs no /products call. */
+  productName: string;
   status: "active" | "overdue" | "settled";
   amount: Money;
   startedOn: IsoDate;
@@ -194,6 +196,10 @@ export interface LoanDetail extends Loan {
 export interface PastLoan {
   id: string;
   product: ProductId;
+  /** PROPOSED: display name of the product. */
+  productName: string;
+  /** PROPOSED: when it was fully repaid, for newest-first ordering. */
+  repaidOn: IsoDate;
   period: string;
   amount: Money;
   repaid: Money;

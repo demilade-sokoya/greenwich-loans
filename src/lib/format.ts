@@ -9,7 +9,7 @@ export function formatNaira(kobo: number): string {
   return `${kobo < 0 ? "-" : ""}₦${whole}${rem ? `.${String(rem).padStart(2, "0")}` : ""}`;
 }
 
-function lagosParts(value: string | Date, options: Intl.DateTimeFormatOptions) {
+function lagosParts(value: string | Date | number, options: Intl.DateTimeFormatOptions) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) throw new RangeError(`Not a date: ${String(value)}`);
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: TZ, ...options }).formatToParts(date);
@@ -37,3 +37,18 @@ export const formatCountdown = (seconds: number): string => {
   const s = Math.max(0, Math.floor(seconds));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
+
+/** "Thursday, 10 December", in Lagos time. */
+export function formatLongDate(value: string | Date | number): string {
+  const p = lagosParts(value, { weekday: "long", day: "numeric", month: "long" });
+  return `${p.weekday}, ${p.day} ${p.month}`;
+}
+
+/** The hour in Lagos, 0 to 23. */
+export const lagosHour = (value: string | Date | number): number => Number(lagosParts(value, { hour: "numeric", hourCycle: "h23" }).hour);
+
+/** "25 Dec", or "15 Jan 2027" when it isn't in the current Lagos year. */
+export function formatShortDate(value: string, now: string | Date | number): string {
+  const sameYear = lagosParts(value, { year: "numeric" }).year === lagosParts(new Date(now), { year: "numeric" }).year;
+  return sameYear ? formatDate(value).replace(/ \d{4}$/, "") : formatDate(value);
+}
