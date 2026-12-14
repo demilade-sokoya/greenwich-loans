@@ -1,59 +1,128 @@
 /*
  * Greenwich retail loans: design tokens
  * Source: project decisions of 2026-12-14 (colour pass + slop audit fixes).
- * Components read these variables only. No raw hex values in components.
- *
+ * Two layers:
+ *   1. RAW brand values (--green-900, --lime-500, ...). Only this file may use them.
+ *   2. SEMANTIC tokens (--color-bg, --color-primary, --chip-*, --band-*). Components use these only,
+ *      never a raw variable and never a hex value. Dark mode is planned: never assume a light background.
  * Contrast notes are measured on white (#FFFFFF) unless stated.
  */
 
+/* ---------- 1. Raw brand values ---------- */
 :root {
-  /* ---------- Brand ---------- */
-  --color-brand: #144733;          /* dark green: primary buttons, headings, links, tooltips, active nav. 10.6:1 */
-  --color-brand-hover: #0F3727;    /* derived: slightly darker for hover/pressed */
-  --color-accent: #84CA23;         /* lime: FILL/ACCENT ONLY. 2.0:1 on white, never text or thin lines on white */
-  /* Lime is allowed for: Active chip fill (with brand text, 5.3:1), avatar, gauge marker,
-     CTA buttons on dark green, checkmarks + "Now" on dark panels, rings, illustrations. */
+  --green-950: #0F3727;   /* derived: hover/pressed */
+  --green-900: #144733;   /* dark green: primary buttons, headings, links, tooltips, active nav. 10.6:1 */
+  --green-700: #2F6B4C;
+  --green-100: #C9DDD0;
+  --green-50: #E6F0E9;
+  --lime-500: #84CA23;    /* lime: FILL/ACCENT ONLY. 2.0:1 on white, never text or thin lines on white */
+  --lime-100: #EEF6E2;    /* lime tint */
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F4F8F0;
+  --neutral-100: #EDF3EE;
+  --neutral-200: #E4ECE6;
+  --neutral-300: #D5E0D8;
+  --neutral-500: #7A8A80; /* 3.6:1 on white (non-text 3:1 OK) */
+  --neutral-600: #5C6B62;
+  --neutral-700: #4A5A51;
+  --neutral-800: #2B3A32;
+  --neutral-900: #111111;
+  --red-700: #B42318;
+  --red-50: #FEF3F2;
+  /* Credit score bands (300-850): 500 = gauge fill, 100 = tint, 700 = text on tint (5.6-6.6:1) */
+  --score-poor-500: #E5484D;      --score-poor-100: #FDECEC;      --score-poor-700: #A32025;
+  --score-fair-500: #F08A3C;      --score-fair-100: #FEF1E6;      --score-fair-700: #9A4A0B;
+  --score-good-500: #F2C94C;      --score-good-100: #FEF8E1;      --score-good-700: #7A5B00;
+  --score-verygood-500: #3B8FD9;  --score-verygood-100: #EAF3FC;  --score-verygood-700: #175C9E;
+  --score-excellent-500: #2BB59A; --score-excellent-100: #E6F7F3; --score-excellent-700: #0E6B58;
+  /* Logo / ring SVGs carry their own older greens: use AS SUPPLIED, never recolour, light surfaces only. */
+}
 
-  /* ---------- Neutrals (green-tinted) ---------- */
-  --color-ink: #111111;            /* body text, and typed text in inputs (always explicit) */
-  --color-text-secondary: #2B3A32;
-  --color-text-muted: #4A5A51;     /* labels, meta */
-  --color-text-hint: #5C6B62;      /* hints only (14px) */
-  --color-page: #F4F8F0;           /* page background */
-  --color-surface: #FFFFFF;        /* cards, panels, dialogs */
-  --color-panel-soft: #EDF3EE;     /* soft panels, empty states, greyed options */
-  --color-tint: #EEF6E2;           /* lime tint: icon tiles, notice boxes, illustration discs */
-  --color-line: #D5E0D8;           /* card borders, unfilled gauge segments */
-  --color-divider: #E4ECE6;        /* row dividers */
-  --color-control-border: #7A8A80; /* inputs, pending states. 3.6:1 (non-text 3:1 OK) */
+/* ---------- 2. Semantic tokens (light) ---------- */
+:root {
+  color-scheme: light;
+  --color-bg: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-soft: var(--neutral-100);
+  --color-tint: var(--lime-100);
+  --color-text: var(--neutral-900);           /* body text, and typed text in inputs (always explicit) */
+  --color-text-secondary: var(--neutral-800);
+  --color-text-muted: var(--neutral-700);     /* labels, meta */
+  --color-text-hint: var(--neutral-600);      /* hints only (14px) */
+  --color-border: var(--neutral-300);         /* card borders, unfilled gauge segments */
+  --color-divider: var(--neutral-200);
+  --color-control-border: var(--neutral-500); /* inputs, pending states */
+  --color-primary: var(--green-900);
+  --color-primary-hover: var(--green-950);
+  --color-on-primary: var(--neutral-0);
+  --color-on-primary-text: var(--green-50);
+  --color-on-primary-muted: var(--green-100);
+  --color-on-primary-divider: var(--green-700);
+  --color-accent: var(--lime-500);
+  --color-error: var(--red-700);              /* wrong code, input errors, overdue, Declined / Action needed */
+  --color-error-tint: var(--red-50);
+  --color-focus: var(--color-primary);
+  /* Chips: Active = lime fill with dark green text. The label carries the meaning, never colour alone. */
+  --chip-active-bg: var(--color-accent);
+  --chip-active-text: var(--color-primary);
+  --chip-error-bg: var(--color-error);
+  --chip-error-text: var(--color-on-primary);
+  --chip-neutral-bg: var(--color-surface);
+  --chip-neutral-text: var(--color-text);
+  --chip-pending-bg: var(--color-surface-soft);
+  --chip-border: var(--color-control-border);
+  /* Score bands: fill = gauge segment + dot, tint = row/chip background, text = label on tint. */
+  --band-poor-fill: var(--score-poor-500);           --band-poor-tint: var(--score-poor-100);           --band-poor-text: var(--score-poor-700);
+  --band-fair-fill: var(--score-fair-500);           --band-fair-tint: var(--score-fair-100);           --band-fair-text: var(--score-fair-700);
+  --band-good-fill: var(--score-good-500);           --band-good-tint: var(--score-good-100);           --band-good-text: var(--score-good-700);
+  --band-verygood-fill: var(--score-verygood-500);   --band-verygood-tint: var(--score-verygood-100);   --band-verygood-text: var(--score-verygood-700);
+  --band-excellent-fill: var(--score-excellent-500); --band-excellent-tint: var(--score-excellent-100); --band-excellent-text: var(--score-excellent-700);
+  --band-unfilled: var(--color-border);
+}
 
-  /* ---------- On dark green ---------- */
-  --color-on-brand: #FFFFFF;
-  --color-on-brand-text: #E6F0E9;
-  --color-on-brand-muted: #C9DDD0;
-  --color-on-brand-divider: #2F6B4C;
+/* ---------- 2b. Semantic tokens (dark) ---------- */
+/* TODO dark palette - pending design sign-off */
+[data-theme="dark"] {
+  color-scheme: light; /* flip to dark with the palette */
+  --color-bg: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-soft: var(--neutral-100);
+  --color-tint: var(--lime-100);
+  --color-text: var(--neutral-900);
+  --color-text-secondary: var(--neutral-800);
+  --color-text-muted: var(--neutral-700);
+  --color-text-hint: var(--neutral-600);
+  --color-border: var(--neutral-300);
+  --color-divider: var(--neutral-200);
+  --color-control-border: var(--neutral-500);
+  --color-primary: var(--green-900);
+  --color-primary-hover: var(--green-950);
+  --color-on-primary: var(--neutral-0);
+  --color-on-primary-text: var(--green-50);
+  --color-on-primary-muted: var(--green-100);
+  --color-on-primary-divider: var(--green-700);
+  --color-accent: var(--lime-500);
+  --color-error: var(--red-700);
+  --color-error-tint: var(--red-50);
+  --color-focus: var(--color-primary);
+  --chip-active-bg: var(--color-accent);
+  --chip-active-text: var(--color-primary);
+  --chip-error-bg: var(--color-error);
+  --chip-error-text: var(--color-on-primary);
+  --chip-neutral-bg: var(--color-surface);
+  --chip-neutral-text: var(--color-text);
+  --chip-pending-bg: var(--color-surface-soft);
+  --chip-border: var(--color-control-border);
+  --band-poor-fill: var(--score-poor-500);           --band-poor-tint: var(--score-poor-100);           --band-poor-text: var(--score-poor-700);
+  --band-fair-fill: var(--score-fair-500);           --band-fair-tint: var(--score-fair-100);           --band-fair-text: var(--score-fair-700);
+  --band-good-fill: var(--score-good-500);           --band-good-tint: var(--score-good-100);           --band-good-text: var(--score-good-700);
+  --band-verygood-fill: var(--score-verygood-500);   --band-verygood-tint: var(--score-verygood-100);   --band-verygood-text: var(--score-verygood-700);
+  --band-excellent-fill: var(--score-excellent-500); --band-excellent-tint: var(--score-excellent-100); --band-excellent-text: var(--score-excellent-700);
+  --band-unfilled: var(--color-border);
+}
 
-  /* ---------- Status ---------- */
-  --color-error: #B42318;          /* wrong code, input errors, overdue, Declined / Not approved / Action needed chips */
-  --color-error-tint: #FEF3F2;
-  --color-focus: #144733;
-
-  /* ---------- Credit score bands (300-850) ----------
-     fill = gauge segment + dot (decorative, may be < 3:1)
-     tint = row / chip background
-     text = label text on tint (5.6-6.6:1)
-     The number and the band label carry the meaning, never colour alone. */
-  --band-poor-fill: #E5484D;      --band-poor-tint: #FDECEC;      --band-poor-text: #A32025;      /* 300-579 */
-  --band-fair-fill: #F08A3C;      --band-fair-tint: #FEF1E6;      --band-fair-text: #9A4A0B;      /* 580-669 */
-  --band-good-fill: #F2C94C;      --band-good-tint: #FEF8E1;      --band-good-text: #7A5B00;      /* 670-739 */
-  --band-verygood-fill: #3B8FD9;  --band-verygood-tint: #EAF3FC;  --band-verygood-text: #175C9E;  /* 740-799 */
-  --band-excellent-fill: #2BB59A; --band-excellent-tint: #E6F7F3; --band-excellent-text: #0E6B58; /* 800-850 */
-  --band-unfilled: #D5E0D8;
-
-  /* ---------- Logo / ring files (use AS SUPPLIED, never recolour) ----------
-     The supplied SVGs carry their own older greens (#295D3C / #87BC24, ring stroke #84C44C).
-     Logo goes on light surfaces only. Do not use these values for UI. */
-
+/* ---------- 3. Non-colour tokens ---------- */
+:root {
   /* ---------- Type ---------- */
   --font-body: var(--font-figtree), "Figtree", "Segoe UI", system-ui, sans-serif;
   --font-heading: var(--font-newsreader), "Newsreader", Georgia, serif;  /* weight 500 only */
@@ -106,8 +175,8 @@
    CSS custom properties can't be used inside @media, so mirror these in your Tailwind/config. */
 
 /* Body defaults */
-html { background: var(--color-page); color: var(--color-ink); font-family: var(--font-body); font-size: 100%; line-height: var(--line-height-body); }
-h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-heading); line-height: var(--line-height-heading); color: var(--color-brand); }
-input, select, textarea { color: var(--color-ink); }
+html { background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: 100%; line-height: var(--line-height-body); }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-weight-heading); line-height: var(--line-height-heading); color: var(--color-primary); }
+input, select, textarea { color: var(--color-text); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

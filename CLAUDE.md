@@ -20,7 +20,7 @@ Customer web app for Greenwich Bank (Nigeria) salary advances and digital loans.
 3. **Consent first.** Don't fetch pre-qualification or application data until the customer has consented. The dashboard pre-qual card is blurred over a placeholder, not over real figures. The consent page is the first apply step and is skipped if consent is already on file. The repayment mandate is separate, on the offer screen.
 4. **OTP login.** Account number (10 digits) then a 6-digit code sent to the phone on the account. No password. Offer acceptance, payments and payoff use the same OTP pattern. Timers and try limits come from the API.
 5. **Mobile first.** Write base styles for 375px, then add `min-width` breakpoints at 600, 960 and 1280. Mobile has a bottom nav (Home / Loans / Profile); desktop has a top nav (Home / Loans) with an avatar menu (Profile, Settings, Help, Log out). Log out is one tap from anywhere. No Repayments tab.
-6. **Palette and contrast.** Use tokens only, never raw hex in components.
+6. **Palette and contrast.** Use semantic tokens only (`--color-bg`, `--color-primary`, `--chip-*`, `--band-*`), never raw brand variables or raw hex in components. Dark mode is planned: never assume a light background.
    - Dark green `#144733` for text, headings, links, primary buttons, tooltips and the active nav.
    - Lime `#84CA23` only as a fill or accent: the Active chip (dark green text), avatar, gauge marker, CTA buttons on dark green, checkmarks on dark panels, rings and illustrations. Never use it as text or as thin lines on white (2.0:1).
    - Errors are `#B42318` on white or `#FEF3F2`.

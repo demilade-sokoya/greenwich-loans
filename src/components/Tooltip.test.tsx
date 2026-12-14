@@ -84,8 +84,8 @@ describe("Tooltip", () => {
     expect(trigger()).toHaveClass("hit44");
     const icon = cssRule("styles/components.css", ".tip__icon");
     expect(icon).toContain("var(--color-control-border)");
-    expect(cssRule("styles/components.css", ".tip__trigger:hover .tip__icon")).toContain("var(--color-brand)");
-    expect(cssRule("styles/components.css", ".tip__trigger:focus-visible .tip__icon")).toContain("var(--color-brand)");
+    expect(cssRule("styles/components.css", ".tip__trigger:hover .tip__icon")).toContain("var(--color-primary)");
+    expect(cssRule("styles/components.css", ".tip__trigger:focus-visible .tip__icon")).toContain("var(--color-primary)");
   });
 
   it("has no axe violations, closed or open", async () => {

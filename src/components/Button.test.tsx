@@ -11,7 +11,7 @@ describe("Button variants", () => {
   it("primary is dark green", () => {
     render(<Button variant="primary">Make a payment</Button>);
     expect(screen.getByRole("button", { name: "Make a payment" })).toHaveClass("btn--primary");
-    expect(cssRule(css, ".btn--primary")).toContain("var(--color-brand)");
+    expect(cssRule(css, ".btn--primary")).toContain("var(--color-primary)");
   });
   it("secondary is outlined", () => {
     render(<Button variant="secondary">View loan details</Button>);
@@ -23,7 +23,7 @@ describe("Button variants", () => {
     expect(screen.getByRole("button")).toHaveClass("btn--cta-on-dark");
     const rule = cssRule(css, ".btn--cta-on-dark");
     expect(rule).toContain("var(--color-accent)");
-    expect(rule).toContain("var(--color-brand)");
+    expect(rule).toContain("var(--color-primary)");
   });
   it("is at least 44px tall", () => {
     expect(cssRule(css, ".btn")).toContain("var(--target-min)");

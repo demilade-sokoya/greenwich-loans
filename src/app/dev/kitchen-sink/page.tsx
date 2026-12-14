@@ -8,6 +8,7 @@ import { Tooltip } from "@/components/Tooltip";
 import { moneyProps } from "@/lib/explain";
 import { formatDate } from "@/lib/format";
 import { fixtures } from "@/mocks/fixtures";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 /** Dev only: every foundation component in every state. 404s in production builds. Not customer copy. */
 export default function KitchenSink() {
@@ -21,6 +22,9 @@ export default function KitchenSink() {
   return (
     <main className="sink">
       <h1>Kitchen sink</h1>
+      <div className="sink__row">
+        <ThemeSwitch />
+      </div>
 
       <div className="sink__grid">
         <Card title="Salary advance" action={<Chip status="active">Active</Chip>}>

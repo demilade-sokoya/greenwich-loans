@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Newsreader } from "next/font/google";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { content } from "@/content";
 import { MockProvider } from "@/mocks/MockProvider";
 import "@/styles/tokens.css";
@@ -12,9 +13,11 @@ export const metadata: Metadata = { title: content.siteTitle };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${figtree.variable} ${newsreader.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${figtree.variable} ${newsreader.variable}`}>
       <body>
-        <MockProvider>{children}</MockProvider>
+        <ThemeProvider>
+          <MockProvider>{children}</MockProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

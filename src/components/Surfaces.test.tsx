@@ -28,11 +28,11 @@ describe("Chip", () => {
   });
   it("active is lime fill with dark green text", () => {
     const rule = cssRule(css, ".chip--active");
-    expect(rule).toContain("background: var(--color-accent)");
-    expect(rule).toContain("color: var(--color-brand)");
+    expect(rule).toContain("background: var(--chip-active-bg)");
+    expect(rule).toContain("color: var(--chip-active-text)");
   });
   it("error is red from the token", () => {
-    expect(cssRule(css, ".chip--error")).toContain("var(--color-error)");
+    expect(cssRule(css, ".chip--error")).toContain("var(--chip-error-bg)");
   });
 });
 
