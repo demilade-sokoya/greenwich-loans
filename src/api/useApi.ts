@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { apiClient, type ApiError } from "./client";
 
-/** GET a path once on mount. Pass null to skip (for example before consent). */
-export function useApi<T>(path: string | null): { data?: T; error?: ApiError } {
+/** GET a path once on mount. Pass null to skip (for example before consent). refetch() starts again from loading. */
+export function useApi<T>(path: string | null): { data?: T; error?: ApiError; refetch: () => void } {
   const [state, setState] = useState<{ data?: T; error?: ApiError }>({});
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!path) return;
     let live = true;
@@ -16,6 +17,10 @@ export function useApi<T>(path: string | null): { data?: T; error?: ApiError } {
     return () => {
       live = false;
     };
-  }, [path]);
-  return state;
+  }, [path, attempt]);
+  const refetch = useCallback(() => {
+    setState({});
+    setAttempt((n) => n + 1);
+  }, []);
+  return { ...state, refetch };
 }

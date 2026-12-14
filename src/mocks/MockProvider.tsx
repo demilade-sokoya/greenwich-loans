@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { setRequestGate } from "@/api/client";
 
-const ENABLED = process.env.NEXT_PUBLIC_API_MOCKING === "enabled";
+// With NEXT_PUBLIC_API_MOCKING=enabled, start the MSW worker as soon as this module loads in the browser
+// (before any child effect runs) and hold API requests until it is up. Children still render on the server.
+if (process.env.NEXT_PUBLIC_API_MOCKING === "enabled" && typeof window !== "undefined") {
+  setRequestGate(import("./browser").then((m) => m.startMocking()));
+}
 
-/** With NEXT_PUBLIC_API_MOCKING=enabled, starts the MSW worker before rendering. Otherwise a pass-through. */
 export function MockProvider({ children }: { children: ReactNode }) {
-  const [ready, setReady] = useState(!ENABLED);
-  useEffect(() => {
-    if (!ENABLED) return;
-    import("./browser").then((m) => m.startMocking()).then(() => setReady(true));
-  }, []);
-  return ready ? children : null;
+  return children;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCountdown, formatDate, formatDateTime, formatNaira, formatPercent } from "./format";
+import { formatCountdown, formatDate, formatDateTime, formatLongDate, formatNaira, formatPercent, formatShortDate, lagosHour } from "./format";
 
 describe("formatNaira", () => {
   it("formats whole naira with no decimals", () => {
@@ -53,5 +53,21 @@ describe("formatCountdown", () => {
   });
   it("never goes below zero", () => {
     expect(formatCountdown(-3)).toBe("0:00");
+  });
+});
+
+describe("dashboard dates (Lagos)", () => {
+  it("formatLongDate gives weekday, day and month", () => {
+    expect(formatLongDate("2026-12-10T07:00:00Z")).toBe("Thursday, 10 December");
+    expect(formatLongDate("2026-12-10T23:30:00Z")).toBe("Friday, 11 December"); // already tomorrow in Lagos
+  });
+  it("lagosHour is the hour in Lagos, 0 to 23", () => {
+    expect(lagosHour("2026-12-10T07:00:00Z")).toBe(8);
+    expect(lagosHour("2026-12-10T23:30:00Z")).toBe(0);
+  });
+  it("formatShortDate leaves the year out only when it is the current Lagos year", () => {
+    const now = "2026-12-10T07:00:00Z";
+    expect(formatShortDate("2026-12-25", now)).toBe("25 Dec");
+    expect(formatShortDate("2027-01-15", now)).toBe("15 Jan 2027");
   });
 });

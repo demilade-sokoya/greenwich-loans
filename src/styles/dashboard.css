@@ -1,0 +1,63 @@
+/* Home dashboard (D1). Tokens only. Mobile first: one column; two columns from 960px. */
+
+.dash { display: flex; flex-direction: column; gap: var(--space-4); }
+.dash p, .dash dl, .dash ul { margin: 0; }
+.dash__greeting { display: flex; flex-direction: column; gap: var(--space-1); min-height: 4rem; }
+.dash__greeting h1 { margin: 0; font-size: var(--text-headline); }
+/* On mobile the wrappers vanish, so the cards stack in DOM order: loan, payments, history, credit score. */
+.dash__main, .dash__side { display: contents; }
+
+.dash .amount { gap: var(--space-2); }
+.muted { color: var(--color-text-muted); font-size: var(--text-hint); }
+.strong { font-weight: 600; }
+.big { display: flex; align-items: center; color: var(--color-primary); font: var(--font-weight-heading) var(--text-hero) / 1.1 var(--font-heading); }
+.dash h3.label { margin: 0; color: var(--color-text); font: 600 var(--text-hint) / 1.4 var(--font-body); }
+.lnk { display: inline-flex; align-items: center; align-self: flex-start; min-width: var(--target-min); min-height: var(--target-min); color: var(--color-primary); font-weight: 600; text-decoration: underline; }
+
+/* Lists of rows: payments, history, and the loan's key facts. */
+.rows { display: flex; flex-direction: column; padding: 0; list-style: none; }
+.rows > li, .rows > div { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--color-divider); }
+.rows > :first-child { border-top: 0; }
+.rows dt { color: var(--color-text-muted); font-size: var(--text-hint); }
+.rows dd { margin: 0; text-align: right; }
+.end { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); }
+
+/* Loan card: the chip sits under the title on mobile, beside it from 600px. */
+.card.loan > .chip { align-self: flex-start; }
+.loan__left { display: flex; flex-direction: column; gap: var(--space-1); }
+.progress { height: 8px; overflow: hidden; border-radius: var(--radius-pill); background: var(--color-border); }
+.progress > span { display: block; width: calc(var(--progress) * 100%); height: 100%; border-radius: inherit; background: var(--color-primary); }
+.actions { display: flex; flex-direction: column; gap: var(--space-2); }
+.actions .btn { width: 100%; }
+
+.empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-4) 0; text-align: center; }
+.empty img { max-width: 100%; height: auto; }
+
+/* Loading: same footprint as the real card, so nothing jumps when data arrives. */
+.skeleton { display: block; height: 1rem; border-radius: var(--radius-chip); background: var(--color-divider); }
+.skeleton--title { width: 50%; height: 1.75rem; }
+.skeleton--short { width: 35%; }
+.card--loading { min-height: 14rem; }
+
+/* Credit score slot (slice 5 builds the real card): the only blur on the page, for privacy. */
+.score-slot { position: relative; display: grid; place-items: center; min-height: 16rem; }
+.score-slot__art { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--space-3); filter: blur(8px); }
+.score-slot__arc { height: 7rem; border: 14px solid var(--color-border); border-bottom: 0; border-radius: 7rem 7rem 0 0; }
+.score-slot__note { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); font-weight: 600; }
+
+@media (min-width: 600px) {
+  .card.loan { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); }
+  .card.loan > * { grid-column: 1 / -1; }
+  .card.loan > .card__header { grid-column: 1; grid-row: 1; }
+  .card.loan > .chip { grid-column: 2; grid-row: 1; align-self: center; }
+  .actions { flex-direction: row; }
+  .actions .btn { width: auto; }
+}
+
+@media (min-width: 960px) {
+  .dash { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: var(--space-4) var(--space-5); }
+  .dash__greeting { grid-column: 1 / -1; }
+  .dash__greeting h1 { font-size: var(--text-page-title); }
+  .dash__main, .dash__side { display: flex; flex-direction: column; gap: var(--space-4); }
+  .dash__side > :last-child { order: -1; } /* credit score above loan history */
+}

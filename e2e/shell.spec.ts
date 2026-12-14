@@ -8,7 +8,7 @@ const topNav = (page: import("@playwright/test").Page) => page.getByRole("naviga
 test.beforeEach(async ({ page }) => {
   await logIn(page, "A");
   await expect(page).toHaveURL(/\/home$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("to be built");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/^Good (morning|afternoon|evening), Tolu$/);
 });
 
 test("passes axe on /home", async ({ page }) => {

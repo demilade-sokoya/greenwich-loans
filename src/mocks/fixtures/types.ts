@@ -1,5 +1,5 @@
 import type {
-  NotificationsResponse, Application, ConsentItem, CreditScore, Customer, Decision, LoansResponse, PastLoan, Prequal, Product, Session,
+  NotificationsResponse, Application, ConsentItem, CreditScore, Customer, Decision, LoansResponse, PastLoan, Payment, Prequal, Product, Session,
 } from "@/api/types";
 
 export const SCENARIO_IDS = ["A", "B", "C", "D", "D2", "D3", "D4", "E", "F", "G", "H", "J", "K"] as const;
@@ -24,6 +24,8 @@ export interface ScenarioFixture {
   creditScore: CreditScore;
   loans: LoansResponse;
   history: PastLoan[];
+  /** Payments already made, newest first. Omitted means none yet. */
+  payments?: Payment[];
   notifications: NotificationsResponse;
   application: Application | null;
   /** Where the application flow ends once submitted (scenarios D to H). */

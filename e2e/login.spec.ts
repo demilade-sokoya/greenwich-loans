@@ -24,7 +24,7 @@ test("A: account number, then code, then /home", async ({ page }, info) => {
   await page.getByLabel("Digit 1 of 6").click();
   await page.keyboard.type("123456");
   await expect(page).toHaveURL(/\/home$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("to be built");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/^Good (morning|afternoon|evening), Tolu$/);
 });
 
 test("A: a signed-out visit to a signed-in page returns there after login", async ({ page }) => {
