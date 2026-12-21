@@ -405,10 +405,10 @@ Commit message: "slice 13: help (FAQs, complaint flow, branch finder)"
 ```
 Build slice 14 (Public homepage, product "How it works" pages, terms, privacy) from docs/SCREENS.md, screens P1, P2, P11. Follow "The TDD loop" and "Acceptance checks" in docs/PROMPTS.md exactly. Branch: slice/14-homepage.
 
-Read first: docs/DECISIONS.md section 8 (Homepage Variant B) and 11 (rings, illustrations). Screenshots: 01-homepage, 02-how-it-works, 60-terms (both widths). Canvases: docs/design/canvases/homepage/*hero-b* (Variant B is the chosen one; hero A is reference only). Illustrations: salary-advance.svg, digital-loan.svg, hero-ring.svg; brand rings. Read the prototype source for all homepage copy and the FAQ wording.
+Read first: docs/DECISIONS.md section 8 (Homepage Variant A) and 11 (rings, illustrations). Screenshots: 01-homepage, 02-how-it-works, 60-terms (both widths). Canvases: docs/design/canvases/homepage/*hero-a* (Variant A is the chosen one; hero B is reference only). Illustrations: salary-advance.svg, digital-loan.svg, hero-ring.svg, hero-photo.jpg; brand rings. Read the prototype source for all homepage copy and the FAQ wording.
 
 Write failing tests first:
-1. Hero: text-only with a Salary advance / Digital loan toggle (radiogroup or tabs with correct roles and arrow-key support); the limit and repayment line come from /products for the selected product, each figure explained; the single CTA "Check what you can borrow" goes to /login; Log in link in the nav goes to /login.
+1. Hero: split hero, text panel with the headline, CTA "Check what you can borrow" and a Log in link, photo beside it; the photo has meaningful alt text; the CTA, the hero Log in link and the nav Log in link all go to /login; at 375 the photo stacks under the text (Playwright).
 2. Mobile sticky CTA bar appears after the hero scrolls out (Playwright at 375) and never covers focused content.
 3. Product cards with illustrations and links to /loans/salary and /loans/digital and "See your … limit" (to /login).
 4. Comparison table "Salary advance or digital loan?" is a real <table> with row headers; every figure from /products.
@@ -418,7 +418,7 @@ Write failing tests first:
 8. /loans/[product] pages and /terms, /privacy render from content/API.
 9. Playwright at 375 and 1440 with axe; Lighthouse-style check that images have alt text or are aria-hidden when decorative.
 
-Commit message: "slice 14: public homepage (Variant B), how-it-works pages, terms and privacy"
+Commit message: "slice 14: public homepage (Variant A), how-it-works pages, terms and privacy"
 ```
 
 ## Slice 15: Global states and final pass

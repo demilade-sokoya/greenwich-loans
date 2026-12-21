@@ -34,7 +34,7 @@ Legend: **Pub** = public (no session), **Auth** = needs session. "Shots" = scree
 
 | # | Screen | Route (suggested) | States | Scenarios | Shots / canvas | API |
 |---|---|---|---|---|---|---|
-| P1 | Homepage | `/` | salary/digital toggle; calculator; sticky CTA (mobile) | all | `01-homepage`, `canvases/homepage/*hero-b*` | `GET /products` |
+| P1 | Homepage | `/` | split hero with photo; calculator; sticky CTA (mobile) | all | `01-homepage`, `canvases/homepage/*hero-a*` | `GET /products` |
 | P2 | Product "How it works" | `/loans/[product]` | salary, digital | all | `02-how-it-works` | `GET /products` |
 | P3 | Log in · account number | `/login` | empty, typing (counter), sending, not found | all, E | `03-login-account-number`, `canvases/login/*` | `POST /auth/otp` |
 | P4 | Log in · one-time code | `/login/code` | entering, checking, wrong (tries left), expired, resend countdown | all, E | `04-login-one-time-code` | `POST /auth/otp/verify`, `POST /auth/otp` (resend) |
@@ -112,7 +112,7 @@ Each slice: write tests against the mock API scenario first, then build to match
 11. **Servicing:** make a payment, repay early, statement.
 12. **Account:** profile, notifications, settings, manage consents.
 13. **Help:** help/FAQs, complaint flow, branch finder.
-14. **Public homepage** with product toggle, comparison table, calculator, FAQs, footer; product "How it works" pages; terms/privacy. (Built late because it is mostly content, but it can move to slot 2 if stakeholders need a demo.)
+14. **Public homepage** with split hero and photo, comparison table, calculator, FAQs, footer; product "How it works" pages; terms/privacy. (Built late because it is mostly content, but it can move to slot 2 if stakeholders need a demo.)
 15. **Global states:** timeout dialog, error page, offline banner; accessibility pass (axe), contrast check script, reduced motion.
 
 Homepage and dashboard were the first designs signed off, so if a demo is due, do 1 → 2 → 14 → 3 → 4 → 5 → 6 instead.
