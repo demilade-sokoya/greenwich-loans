@@ -92,10 +92,10 @@ Apply > Consent > Choose a loan > Amount (and length for digital) > Confirm deta
 - Band list Excellent → Poor with tinted rows and a dot (no side bars), "your score" badge on the matching row, hidden while blurred.
 - "Understanding your score" links to an explainer page.
 
-## 8. Homepage (Variant B, chosen 2026-12-10)
+## 8. Homepage (Variant A, chosen 2026-12-18)
 
-- Text-only hero with a Salary advance / Digital loan toggle; single CTA "Check what you can borrow"; small Log in link in the nav; sticky CTA bar on mobile.
-- Sections: hero; products (salary advance, digital loan cards with illustrations; links "How salary advances work" / "See your salary advance limit", same for digital); comparison table "Salary advance or digital loan?" (Good for, You can get, You repay, It costs, You need); interactive repayment calculator (excludes insurance; its Salary advance / Digital loan toggle hugs its two options, which are equal width); what you need to apply; closing CTA band (dark green, rings); FAQs (each item has a right-aligned chevron that rotates when it opens, also on Help and product pages); support footer.
+- Split hero: text panel left with headline "A loan that works around your payday", CTA "Check what you can borrow" and Log in link (both go to login); photo right (`docs/design/illustrations/hero-photo.jpg`), stacked under the text on mobile; no product toggle in the hero. Small Log in link in the nav; sticky CTA bar on mobile. Variant B (text-only hero with toggle) is reference only.
+- Sections: split hero with photo; products (salary advance, digital loan cards with illustrations; links "How salary advances work" / "See your salary advance limit", same for digital); comparison table "Salary advance or digital loan?" (Good for, You can get, You repay, It costs, You need); interactive repayment calculator (excludes insurance; its Salary advance / Digital loan toggle hugs its two options, which are equal width); what you need to apply; closing CTA band (dark green, rings); FAQs (each item has a right-aligned chevron that rotates when it opens, also on Help and product pages); support footer.
 - No "decisions in minutes"/"instant" claims. Decision FAQ: on screen when we can, otherwise we tell you when, usually within [X hours].
 - Design reference: Scotiabank "Scotia Plan Loan" page (structure only).
 
@@ -115,9 +115,9 @@ Notifications (bell with unread dot, mark all read); Settings (notification togg
 
 - Colours confirmed 2026-12-14: #144733 / #84CA23 (older #295D3C / #87BC24 retired for UI).
 - Logo and ring SVGs used **exactly as supplied**, no recolouring. Logo only on light surfaces.
-- Rings placed: homepage hero, closing CTA band, login side panel, site footer. Never on declined/deferred/error/offline.
+- Rings placed: homepage hero (two outline rings in the corners of the text panel, never over the photo), closing CTA band, login side panel, site footer. Never on declined/deferred/error/offline.
 - Illustrations (12 SVGs): flat line, no faces, 3px stroke on a 160 grid, dark green lines, one lime focal shape, lime-tint disc. Naira sign drawn as a path. Declined/deferred/error/offline are neutral grey with no rings. Illustration set not yet formally approved by Demi.
-- Photos: marketing only (desktop login side panel, optional closing CTA band), never in dashboard or application. Theme: everyday Nigerian working life, calm, phone in hand.
+- Photos: marketing only (homepage hero, desktop login side panel, optional closing CTA band), never in dashboard or application. Theme: everyday Nigerian working life, calm, phone in hand.
 - Interim design system: GBL Plus (staff app). Official brand doc pending from the brand team.
 
 ## 12. Placeholder figures used in designs (for mocks and tests ONLY)
